@@ -1,0 +1,22 @@
+{
+  "name": "Crease Log",
+  "short_name": "Crease Log",
+  "description": "A goalie's game log: save %, GAA, record, streaks, history and a pre-game warm-up timer.",
+  "id": "./",
+  "start_url": "./#stats",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1f33",
+  "theme_color": "#0b1f33",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Log an ice time", "url": "./#log", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Warm-up timer", "url": "./#stretch", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

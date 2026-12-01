@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crease Log</title>
+<meta name="description" content="A goalie's game log: save %, GAA, record, streaks, history and a pre-game warm-up timer.">
+<meta name="theme-color" content="#0b1f33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crease Log">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a goalie's own locker-room scoreboard — direct, quick to read between games.
+   IDEA: the arena scoreboard + the rink's ice, blue lines and red goal light.
+   PICTURE: the scoreboard band itself (SV%, GAA, record, streak) and the trend chart.
+   COLOUR and TYPE: navy scoreboard, ice-white ground, blue-line blue, goal-light red; Barlow Condensed + Inter.
+   LAYOUT: one phone-width column; scoreboard on top, sticky tabs, then the active view. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5f9,#07121c);--card:light-dark(#ffffff,#0f2030);--ink:light-dark(#0b1f33,#e4eef6);
+--muted:light-dark(#587084,#8ea5b8);--line:light-dark(#d4e3ec,#1d3246);--blue:light-dark(#1d5fc4,#6aa6ff);
+--red:light-dark(#d01f37,#ff5b6c);--green:light-dark(#18804a,#4fd08b);--board:#0b1f33;--soft:light-dark(#e6f0f7,#132a3d);
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--board)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;min-height:100vh}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+.wrap{max-width:760px;margin:0 auto;padding:0 calc(16px + var(--sar)) 0 calc(16px + var(--sal))}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 10px;width:100%}
+.board{background:var(--board);color:#fff;padding:calc(18px + var(--sat)) 0 22px;border-bottom:4px solid var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:32px;line-height:1.05}
+.top h1 span{color:#ff6b7b}
+.tools{display:flex;gap:8px;align-items:center}
+.top select{width:auto;background:#132c45;color:#fff;border-color:#2a4763}
+.inst{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.inst[hidden]{display:none}
+.cells{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px;margin-top:16px}
+.cell{background:#10283f;border:1px solid #1f3b57;border-radius:12px;padding:10px 12px}
+.cell small{display:block;color:#9fb6ca;font-size:13px}
+.cell .num{font-size:clamp(28px,7vw,40px);line-height:1.05;white-space:nowrap}
+.cell.big .num{font-size:clamp(40px,11vw,64px);color:#fff}
+.sub{margin:10px 0 0;color:#b9cada;font-size:14px}
+.sync{font-size:13px;color:#8fa9bf;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:0}
+nav.stuck{padding-top:var(--sat)}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:8px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--board);color:#fff}
+main{padding:18px 0 calc(60px + var(--sab))}
+section[hidden]{display:none}
+h2{font-size:28px;line-height:1.05;margin:6px 0 12px}
+h3{font-size:21px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.muted{color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 0}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.cap{font-size:14px;min-height:21px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tbody tr{cursor:pointer}tbody tr.on td{background:var(--soft)}
+.bests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bests div{background:var(--soft);border-radius:10px;padding:10px}
+.bests .num{font-size:28px;line-height:1.1}
+.bests small{color:var(--muted);font-size:13px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
+/* iOS Safari gives date fields a native min width that spills out of grid cells */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;line-height:26px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+@media(max-width:340px){.row2{grid-template-columns:minmax(0,1fr)}}
+.ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ghead button{min-height:36px;font-size:14px;color:var(--red)}
+.ctr{display:grid;grid-template-columns:1fr 52px 76px 52px;gap:6px;align-items:center;margin-bottom:8px}
+.ctr span{font-weight:600}
+.ctr button{font-size:24px;padding:0;background:var(--soft)}
+.ctr input{text-align:center;font-family:"Barlow Condensed";font-size:26px;font-weight:700;padding:4px}
+.res{margin-top:10px}.res button{flex:1;font-weight:700}
+.res button[data-v=W][aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.res button[data-v=L][aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.res button[data-v=T][aria-pressed=true]{background:var(--muted);border-color:var(--muted)}
+.gline{margin-top:8px;font-size:14px;color:var(--muted)}
+.tonight{background:var(--board);color:#fff;border-radius:14px;padding:14px;margin:12px 0}
+.tonight .num{font-size:30px}
+.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;width:100%;font-size:17px}
+.ghost{width:100%;margin-top:8px}
+.err{color:var(--red);font-weight:600;min-height:22px;margin:8px 0}
+.sess header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tag{display:inline-block;background:var(--soft);color:var(--blue);font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin-left:6px}
+.sess .num{font-size:30px;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.chip{font-size:13px;font-weight:600;border-radius:8px;padding:4px 8px;background:var(--soft);white-space:nowrap}
+.chip.W{background:var(--green);color:#fff}.chip.L{background:var(--red);color:#fff}
+.meta{margin:4px 0;font-size:14px;color:var(--muted)}
+.trend{font-weight:700;color:var(--ink)}
+.act{display:flex;gap:8px;margin-top:8px}.act button{flex:1;min-height:40px;font-size:14px}
+.act .del{color:var(--red)}.act .del.arm{background:var(--red);color:#fff}
+.empty{text-align:center;padding:28px 14px}
+.timer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.timer h3{font-size:26px;line-height:1.1}
+.ctrls{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;margin-top:12px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.steps li.on{background:var(--soft);border-radius:8px;padding-inline:10px}
+.steps li.done{opacity:.55}
+.steps b{font-weight:600}.steps .t{font-family:"Barlow Condensed";font-weight:700;font-size:18px;white-space:nowrap}
+.steps p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%) translateY(calc(120px + var(--sab)));background:var(--board);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9;max-width:calc(100vw - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.cells{grid-template-columns:1fr 1fr}.cell.big{grid-column:1/-1}
+ table{font-size:13px}.bests .num{font-size:24px}
+ .timer{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+</head>
+<body>
+<header class="board">
+ <div class="wrap">
+  <div class="top">
+   <h1>Crease <span>Log</span></h1>
+   <div class="tools">
+    <button class="inst" id="install" hidden>Install</button>
+    <select id="filter" aria-label="Show stats for"></select>
+   </div>
+  </div>
+  <div class="cells">
+   <div class="cell big"><small>Save %</small><div class="num" id="b-sv">—</div></div>
+   <div class="cell"><small>GAA</small><div class="num" id="b-gaa">—</div></div>
+   <div class="cell"><small>Record W–L–T</small><div class="num" id="b-rec">—</div></div>
+   <div class="cell"><small>Streak</small><div class="num" id="b-stk">—</div></div>
+  </div>
+  <p class="sub" id="b-sub">No games logged yet.</p>
+  <div class="sync" id="sync">Saved on this device.</div>
+ </div>
+</header>
+<nav id="nav"><div class="wrap">
+ <a href="#stats" data-v="stats">Stats</a><a href="#log" data-v="log">Log</a><a href="#history" data-v="history">History</a><a href="#stretch" data-v="stretch">Stretch</a>
+</div></nav>
+<main class="wrap">
+ <section id="v-stats">
+  <div class="card">
+   <div class="ghead"><h3>Long-run trend</h3>
+    <div class="seg" id="metric"><button data-m="sv" aria-pressed="true">Save %</button><button data-m="gaa" aria-pressed="false">GAA</button></div></div>
+   <div class="legend"><span><i style="background:var(--blue)"></i>Each ice time</span><span><i style="background:var(--red);height:4px"></i>5-session rolling average</span></div>
+   <div class="fig"><svg id="chart" role="img" aria-label="Trend chart"></svg></div>
+   <div class="cap" id="cap">Tap the chart to see a session.</div>
+  </div>
+  <div class="card"><h3>By group</h3><p class="muted" style="margin:0 0 6px;font-size:14px">Tap a row to filter everything to that group.</p>
+   <div class="scroll"><table><thead><tr><th>Group</th><th>GP</th><th>W–L–T</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody id="groups"></tbody></table></div></div>
+  <div class="card"><h3>Bests</h3><div class="bests" id="bests"></div></div>
+ </section>
+ <section id="v-log" hidden></section>
+ <section id="v-history" hidden><h2>History</h2><div id="hist"></div>
+  <div class="card"><h3>Backup</h3>
+   <p class="muted" style="margin:0;font-size:14px">Your games live on this device only. Export a backup now and then, and import it to move your log to a new phone. Importing adds to what’s here; it never deletes.</p>
+   <div class="act"><button id="exp">Export backup</button><button id="imp">Import backup</button></div>
+   <input type="file" id="impf" accept="application/json,.json" hidden>
+   <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Paste backup</summary>
+    <label>Paste a backup copied from the Crease Log artifact on Claude.<textarea id="pastetxt" rows="4" placeholder="{&quot;app&quot;:&quot;crease-log&quot;, …}"></textarea></label>
+    <button class="ghost" id="pastego">Import pasted backup</button>
+   </details>
+  </div>
+ </section>
+ <section id="v-stretch" hidden>
+  <h2>Pre-game goalie warm-up</h2>
+  <p class="muted" style="margin-top:0">About 12 minutes, mostly dynamic movement to open the hips, groin and hamstrings for butterfly work. Move smoothly and never push into pain.</p>
+  <div class="card">
+   <div class="timer">
+    <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="66" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><div class="num" id="t-left">1:00</div></div>
+    <div><small class="muted" id="t-step">Step 1 of 14</small><h3 id="t-name"></h3><p class="muted" id="t-desc" style="margin:0"></p></div>
+   </div>
+   <div class="ctrls"><button id="t-prev">Back</button><button class="primary" id="t-go">Start</button><button id="t-next">Skip</button></div>
+   <button class="ghost" id="t-reset">Reset routine</button>
+  </div>
+  <ol class="steps" id="steps"></ol>
+ </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const GROUPS=['Weum','Rob Hockey','Coaches','Tom Hockey','Other'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const uidGen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const fmtSv=v=>v==null?'—':v>=1?'1.000':v.toFixed(3).replace(/^0/,'');
+const fmtGaa=v=>v==null?'—':v.toFixed(2);
+const fmtDate=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const shortDate=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+
+let sessions=lsGet('crease.sessions',[]), filter=lsGet('crease.filter','All'), metric='sv', armed=null;
+const blankGame=()=>({s:0,g:0,m:'',r:''});
+const newDraft=()=>({id:null,date:today(),group:lsGet('crease.lastGroup','Weum'),type:'single',games:[blankGame()],notes:''});
+let draft=lsGet('crease.draft',null)||newDraft();
+
+const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0);
+const inFilter=s=>filter==='All'||s.group===filter;
+const flat=list=>[...list].sort(byDate).flatMap(s=>(s.games||[]).map(g=>({...g,date:s.date,group:s.group})));
+const isMulti=x=>x.type==='multi'||(x.type!=='single'&&(x.games||[]).length>1);
+/* session totals: short-games nights keep shots + minutes for the whole session */
+function tot(x){const gs=x.games||[],ga=gs.reduce((a,g)=>a+(+g.g||0),0);
+ if(isMulti(x)&&x.s!=null){const s=+x.s||0,m=+x.m||0;return{s,ga,m,gm:m>0?ga:0}}
+ let s=0,m=0,gm=0;for(const g of gs){s+=+g.s||0;if(+g.m>0){m+=+g.m;gm+=+g.g||0}}return{s,ga,m,gm}}
+function agg(list){let n=0,s=0,g=0,gm=0,m=0,W=0,L=0,T=0,so=0;
+ for(const x of list){const t=tot(x),multi=isMulti(x);s+=t.s;g+=t.ga;m+=t.m;gm+=t.gm;
+  for(const y of x.games||[]){n++;if(y.r==='W')W++;else if(y.r==='L')L++;else if(y.r==='T')T++;
+   if((+y.g||0)===0&&(multi?!!y.r:(+y.s||0)>0))so++}}
+ return{n,s,g,sv:s?(s-g)/s:null,gaa:m?gm*60/m:null,W,L,T,so}}
+function streaks(games){let prev=null,run=0,bestW=0,bestL=0;
+ for(const x of games){if(!x.r)continue;if(x.r===prev)run++;else{prev=x.r;run=1}
+  if(prev==='W')bestW=Math.max(bestW,run);if(prev==='L')bestL=Math.max(bestL,run)}
+ return{cur:prev,cn:run,bestW,bestL}}
+const rec=a=>`${a.W}–${a.L}–${a.T}`;
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2200)}
+
+/* ---------- scoreboard + stats ---------- */
+function renderBoard(){
+ $('#filter').innerHTML=['All',...GROUPS].map(g=>`<option value="${esc(g)}"${g===filter?' selected':''}>${g==='All'?'Overall':esc(g)}</option>`).join('');
+ const list=sessions.filter(inFilter),games=flat(list),a=agg(list),st=streaks(games);
+ $('#b-sv').textContent=fmtSv(a.sv);$('#b-gaa').textContent=fmtGaa(a.gaa);
+ $('#b-rec').textContent=a.n?rec(a):'—';$('#b-stk').textContent=st.cur?st.cur+st.cn:'—';
+ $('#b-sub').textContent=a.n?`${a.n} game${a.n>1?'s':''} over ${list.length} ice time${list.length>1?'s':''} · ${a.s-a.g} saves on ${a.s} shots · ${a.s?(a.s/a.n).toFixed(1):0} shots/game`:(filter==='All'?'No games logged yet. Tap Log after your next skate.':`No ${filter} games logged yet.`);
+}
+function renderGroups(){
+ const rows=['All',...GROUPS].map(g=>{const a=agg(sessions.filter(s=>g==='All'||s.group===g));
+  return `<tr data-g="${esc(g)}" class="${g===filter?'on':''}"><td>${g==='All'?'<b>Overall</b>':esc(g)}</td><td>${a.n}</td><td>${a.n?rec(a):'—'}</td><td>${fmtSv(a.sv)}</td><td>${fmtGaa(a.gaa)}</td><td>${a.so}</td></tr>`});
+ $('#groups').innerHTML=rows.join('');
+ const list=sessions.filter(inFilter),games=flat(list),st=streaks(games);
+ let best=null;for(const s of list){const a=agg([s]);if(a.s>=10&&(!best||a.sv>best.sv))best={sv:a.sv,d:s.date}}
+ const a=agg(list);
+ $('#bests').innerHTML=`<div><div class="num">${st.bestW||0}</div><small>Longest win streak</small></div>
+ <div><div class="num">${best?fmtSv(best.sv):'—'}</div><small>${best?'Best night, '+esc(shortDate(best.d)):'Best night (10+ shots)'}</small></div>
+ <div><div class="num">${a.so}</div><small>Shutouts</small></div>`;
+}
+function series(){const list=sessions.filter(inFilter).sort(byDate);
+ const pts=list.map(s=>{const a=agg([s]);return{d:s.date,grp:s.group,v:metric==='sv'?a.sv:a.gaa,a}}).filter(p=>p.v!=null);
+ pts.forEach((p,i)=>{const w=pts.slice(Math.max(0,i-4),i+1);let A=0,B=0;
+  for(const q of w){if(metric==='sv'){A+=q.a.s-q.a.g;B+=q.a.s}else{A+=q.a.gaa;B++}}p.r=B?A/B:null});
+ return pts}
+const chart=$('#chart');let pts=[],geo=null;
+function drawChart(){const W=chart.clientWidth,H=chart.clientHeight;if(!W)return;pts=series();
+ if(pts.length<2){geo=null;chart.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)" font-size="15">Log two or more ice times to see your trend.</text>`;return}
+ const narrow=W<520,L=narrow?38:46,R=12,T=14,B=28;
+ let vals=pts.flatMap(p=>[p.v,p.r]),lo=Math.min(...vals),hi=Math.max(...vals);
+ if(metric==='sv'){lo=Math.max(0,Math.floor((lo-.01)*50)/50);hi=Math.min(1,Math.ceil((hi+.005)*50)/50)}else{lo=Math.max(0,Math.floor(lo-.5));hi=Math.ceil(hi+.5)}
+ if(hi===lo)hi=lo+1;
+ const x=i=>L+i*(W-L-R)/(pts.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+ geo={x};const ticks=narrow?3:5;let g='';
+ for(let k=0;k<=ticks;k++){const v=lo+(hi-lo)*k/ticks,yy=y(v);
+  g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--muted)">${metric==='sv'?fmtSv(v):v.toFixed(1)}</text>`}
+ const lab=narrow?[0,pts.length-1]:[0,Math.floor((pts.length-1)/2),pts.length-1];
+ for(const i of [...new Set(lab)])g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}" font-size="12" fill="var(--muted)">${esc(shortDate(pts[i].d))}</text>`;
+ const line=k=>pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
+ g+=`<path d="${line('v')}" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".7"/>`;
+ g+=pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="${pts.length>40?2:3.5}" fill="var(--blue)"/>`).join('');
+ g+=`<path d="${line('r')}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+ g+=`<line id="hair" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 3" opacity="0"/>`;
+ chart.innerHTML=g}
+const ro=new ResizeObserver(drawChart);ro.observe(chart);
+chart.addEventListener('pointerdown',e=>{if(!geo)return;const r=chart.getBoundingClientRect(),px=e.clientX-r.left;
+ let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(geo.x(i)-px);if(d<bd){bd=d;bi=i}});
+ const p=pts[bi],h=$('#hair');h.setAttribute('x1',geo.x(bi));h.setAttribute('x2',geo.x(bi));h.setAttribute('opacity','.5');
+ $('#cap').textContent=`${fmtDate(p.d)} · ${p.grp} · ${metric==='sv'?'SV% '+fmtSv(p.v):'GAA '+fmtGaa(p.v)} · ${p.a.n} game${p.a.n>1?'s':''}, ${rec(p.a)}`});
+
+/* ---------- history ---------- */
+function nightTrend(games){const st=streaks(games);
+ if(games.length<2)return '';
+ if(st.bestW>=2)return `Won ${st.bestW} straight`;if(st.bestL>=2)return `Lost ${st.bestL} straight`;return ''}
+function renderHistory(){const list=sessions.filter(inFilter).sort(byDate).reverse();
+ if(!list.length){$('#hist').innerHTML=`<div class="card empty"><h3>Nothing here yet</h3><p class="muted">Your logged ice times show up here, newest first.</p><button class="primary" data-go="log">Log a game</button></div>`;return}
+ $('#hist').innerHTML=list.map(s=>{const gs=s.games||[],a=agg([s]),t=nightTrend(gs),multi=isMulti(s);
+  return `<article class="card sess"><header><div><b>${esc(fmtDate(s.date))}</b><span class="tag">${esc(s.group)}</span></div><div style="text-align:right"><div class="num">${fmtSv(a.sv)}</div><small class="muted">SV%</small></div></header>
+  <div class="chips">${gs.map((g,i)=>`<span class="chip ${g.r==='W'?'W':g.r==='L'?'L':''}">${multi?'G'+(i+1)+' '+esc(g.r||'–')+' · '+(+g.g||0)+' GA':esc(g.r||'–')+' · '+((+g.s||0)-(+g.g||0))+'/'+(+g.s||0)}</span>`).join('')}</div>
+  <p class="meta">${gs.length} game${gs.length>1?'s':''} · ${rec(a)} · ${a.s-a.g} saves on ${a.s} shots · ${a.g} GA · GAA ${fmtGaa(a.gaa)}${multi&&+s.m>0?' over '+(+s.m)+' min':''}${t?` · <span class="trend">${t}</span>`:''}</p>
+  ${s.notes?`<p class="meta">${esc(s.notes)}</p>`:''}
+  <div class="act"><button data-edit="${esc(s.id)}">Edit</button><button class="del${armed===s.id?' arm':''}" data-del="${esc(s.id)}">${armed===s.id?'Tap again to delete':'Delete'}</button></div></article>`}).join('')}
+
+/* ---------- log form ---------- */
+const ctr=(label,f,i,v,what)=>`<div class="ctr"><span>${label}</span><button data-act="dec" data-f="${f}" data-i="${i}" aria-label="One fewer ${what}">−</button><input inputmode="numeric" data-f="${f}" data-i="${i}" value="${v}" aria-label="${label}"><button data-act="inc" data-f="${f}" data-i="${i}" aria-label="One more ${what}">+</button></div>`;
+const asSession=d=>d.type==='multi'?{type:'multi',s:+d.s||0,m:+d.m||0,games:d.games}:{type:'single',games:d.games};
+function gameLine(g){const s=+g.s||0,a=+g.g||0;if(a>s)return '<span style="color:var(--red)">Goals against can’t be more than shots faced.</span>';
+ return `${s-a} saves · SV% ${fmtSv(s?(s-a)/s:null)}${+g.m>0?' · GAA '+fmtGaa(a*60/ +g.m):''}`}
+function tonight(){const a=agg([asSession(draft)]),st=streaks(draft.games),t=nightTrend(draft.games),over=a.g>a.s;
+ return `<small style="color:#9fb6ca">${draft.type==='multi'?'Tonight so far':'This game'}</small><div class="num">${fmtSv(a.sv)} SV% · ${rec(a)}</div><div style="color:#b9cada;font-size:14px">${over?'<b style="color:#ff8a96">Goals against are more than shots faced.</b> ':''}${a.s-a.g} saves on ${a.s} shots · ${a.g} GA${a.gaa!=null?' · GAA '+fmtGaa(a.gaa):''}${t?' · '+t:''}${st.cur&&!t&&draft.games.length>1?' · last game '+st.cur:''}</div>`}
+function renderLog(){const d=draft,multi=d.type==='multi';
+ $('#v-log').innerHTML=`<h2>${d.id?'Edit ice time':'Log an ice time'}</h2>
+ <div class="card"><div class="row2"><label>Date<input type="date" id="f-date" value="${esc(d.date)}"></label>
+  <label>Group<select id="f-group">${GROUPS.map(g=>`<option${g===d.group?' selected':''}>${esc(g)}</option>`).join('')}</select></label></div>
+  <div class="seg"><button data-act="type" data-v="single" aria-pressed="${!multi}">One long game</button><button data-act="type" data-v="multi" aria-pressed="${multi}">Short games (to 5)</button></div></div>
+ ${multi?`<div class="card"><h3>Whole session</h3>${ctr('Total shots faced','S',-1,+d.s||0,'shot')}
+  <label>Total ice time (minutes)<input inputmode="numeric" data-f="M" data-i="-1" value="${esc(d.m??'')}" placeholder="e.g. 75"></label></div>`:''}
+ ${d.games.map((g,i)=>`<div class="card"><div class="ghead"><h3>${multi?'Game '+(i+1):'Game'}</h3>${multi&&d.games.length>1?`<button data-act="rm" data-i="${i}">Remove</button>`:''}</div>
+  ${multi?'':ctr('Shots faced','s',i,+g.s||0,'shot')}
+  ${ctr('Goals against','g',i,+g.g||0,'goal')}
+  ${multi?'':`<label>Game length (minutes)<input inputmode="numeric" data-f="m" data-i="${i}" value="${esc(g.m)}" placeholder="e.g. 60"></label>`}
+  <div class="seg res">${['W','L','T'].map(r=>`<button data-act="res" data-v="${r}" data-i="${i}" aria-pressed="${g.r===r}">${{W:'Win',L:'Loss',T:'Tie'}[r]}</button>`).join('')}</div>
+  ${multi?'':`<div class="gline" id="gl-${i}">${gameLine(g)}</div>`}</div>`).join('')}
+ ${multi?'<button class="ghost" data-act="add" style="margin:0 0 12px">+ Add next game</button>':''}
+ <label>Notes<textarea id="f-notes" rows="2" placeholder="Anything worth remembering">${esc(d.notes)}</textarea></label>
+ <div class="tonight" id="tonight">${tonight()}</div>
+ <div class="err" id="err"></div>
+ <button class="primary" data-act="save">${d.id?'Save changes':'Save ice time'}</button>
+ <button class="ghost" data-act="clear">${d.id?'Cancel edit':'Clear form'}</button>
+ <p class="muted" style="font-size:13px">GAA is goals against per 60 minutes of ice time. Shots faced include goals. On short-games nights, save % and GAA use the session totals.</p>`}
+const keepDraft=()=>lsSet('crease.draft',draft);
+$('#v-log').addEventListener('input',e=>{const t=e.target;
+ if(t.id==='f-date')draft.date=t.value;else if(t.id==='f-group')draft.group=t.value;else if(t.id==='f-notes')draft.notes=t.value;
+ else if(t.dataset.f){const i=+t.dataset.i,f=t.dataset.f,v=t.value.replace(/[^\d.]/g,'');
+  if(f==='S')draft.s=parseInt(v)||0;else if(f==='M')draft.m=v;
+  else{draft.games[i][f]=f==='m'?v:(parseInt(v)||0);const gl=$('#gl-'+i);if(gl)gl.innerHTML=gameLine(draft.games[i])}}
+ $('#tonight').innerHTML=tonight();keepDraft()});
+$('#v-log').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i,f=b.dataset.f;
+ const tgt=f==='S'?draft:draft.games[i],key=f==='S'?'s':f;
+ if(a==='inc')tgt[key]=(+tgt[key]||0)+1;
+ if(a==='dec')tgt[key]=Math.max(0,(+tgt[key]||0)-1);
+ if(a==='res'){const g=draft.games[i];g.r=g.r===b.dataset.v?'':b.dataset.v}
+ if(a==='add')draft.games.push(blankGame());
+ if(a==='rm')draft.games.splice(i,1);
+ if(a==='type'){const v=b.dataset.v;if(v===draft.type)return;
+  if(v==='single'){if(draft.games.length>1){$('#err').textContent='Remove the extra games first to switch to one long game.';return}
+   Object.assign(draft.games[0],{s:+draft.s||0,m:draft.m||''})}
+  else{const g0=draft.games[0];draft.s=+g0.s||0;draft.m=g0.m||''}
+  draft.type=v}
+ if(a==='clear'){draft=newDraft();keepDraft();renderLog();return}
+ if(a==='save')return save();
+ keepDraft();const y=scrollY;renderLog();scrollTo(0,y)});
+async function save(){const d=draft,err=$('#err'),multi=d.type==='multi';
+ if(!d.date){err.textContent='Pick a date.';return}
+ if(multi){const ga=d.games.reduce((a,g)=>a+(+g.g||0),0);
+  if(ga>(+d.s||0)){err.textContent='Total goals against are more than total shots faced.';return}
+  if(!(+d.s>0)&&!d.games.some(g=>g.r)){err.textContent='Enter total shots or a result for at least one game.';return}}
+ else{const g=d.games[0];if((+g.g||0)>(+g.s||0)){err.textContent='Goals against can’t be more than shots faced.';return}
+  if(!(+g.s>0)&&!g.r){err.textContent='Enter shots or a result.';return}}
+ const old=sessions.find(s=>s.id===d.id);
+ const body={date:d.date,group:d.group,type:d.type,notes:d.notes.trim(),created:old?.created||Date.now(),updated:Date.now(),
+  games:multi?d.games.map(g=>({g:+g.g||0,r:g.r||''})):d.games.map(g=>({s:+g.s||0,g:+g.g||0,m:+g.m>0?+g.m:'',r:g.r||''}))};
+ if(multi){body.s=+d.s||0;body.m=+d.m>0?+d.m:''}
+ const id=d.id||uidGen();
+ try{put(id,body)}catch(e){err.textContent='Couldn’t save just now. Your entry is still here, try again.';return}
+ lsSet('crease.lastGroup',d.group);draft=newDraft();keepDraft();toast(old?'Changes saved':'Ice time saved');location.hash='#stats';renderAll()}
+
+/* ---------- storage (this device) ---------- */
+function commit(next){if(!lsSet('crease.sessions',next))throw new Error('storage full');sessions=next}
+function put(id,body){const next=[...sessions],i=next.findIndex(s=>s.id===id);if(i>=0)next[i]={...body,id};else next.push({...body,id});commit(next)}
+function del(id){commit(sessions.filter(s=>s.id!==id))}
+// Another open window of the app changed the log: pick it up.
+addEventListener('storage',e=>{if(e.key==='crease.sessions'){sessions=lsGet('crease.sessions',[]);renderAll()}});
+$('#hist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]'),go=e.target.closest('[data-go]');
+ if(go){location.hash='#'+go.dataset.go;return}
+ if(ed){const s=sessions.find(x=>x.id===ed.dataset.edit);if(!s)return;const multi=isMulti(s),t=tot(s);draft={id:s.id,date:s.date,group:s.group,type:multi?'multi':'single',games:(s.games||[]).map(g=>({s:0,m:'',...g})),notes:s.notes||''};if(multi){draft.s=t.s;draft.m=t.m||''}keepDraft();location.hash='#log';return}
+ if(dl){const id=dl.dataset.del;if(armed!==id){armed=id;renderHistory();setTimeout(()=>{if(armed===id){armed=null;renderHistory()}},4000);return}
+  armed=null;try{del(id);toast('Deleted')}catch(err){toast('Couldn’t delete, try again')}renderAll()}});
+
+/* ---------- backup ---------- */
+$('#exp').addEventListener('click',async()=>{
+ if(!sessions.length){toast('Nothing to export yet');return}
+ const name=`crease-log-${today()}.json`;
+ const blob=new Blob([JSON.stringify({app:'crease-log',format:1,exported:new Date().toISOString(),sessions},null,1)],{type:'application/json'});
+ try{const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Crease Log backup'});return}}
+ catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Backup saved')});
+$('#imp').addEventListener('click',()=>$('#impf').click());
+$('#impf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;importText(await f.text())});
+$('#pastego').addEventListener('click',()=>{const t=$('#pastetxt');if(!t.value.trim()){toast('Paste a backup first');return}if(importText(t.value))t.value=''});
+function importText(text){
+ let list;try{const j=JSON.parse(text.trim());list=Array.isArray(j)?j:j.sessions}catch(err){toast('That isn’t a Crease Log backup');return false}
+ if(!Array.isArray(list)){toast('That isn’t a Crease Log backup');return false}
+ const ok=list.filter(s=>s&&typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Array.isArray(s.games));
+ const next=[...sessions];let added=0,updated=0;
+ for(const s of ok){const id=String(s.id||uidGen()),clean={...s,id,group:GROUPS.includes(s.group)?s.group:'Other'};
+  const i=next.findIndex(x=>x.id===id);
+  if(i<0){next.push(clean);added++}else if((+clean.updated||0)>(+next[i].updated||0)){next[i]=clean;updated++}}
+ try{commit(next)}catch(err){toast('Couldn’t import, storage is full');return false}
+ renderAll();toast(added||updated?`Imported ${added} new${updated?`, updated ${updated}`:''}`:'Already up to date');return true}
+
+/* ---------- stretch routine ---------- */
+const ST=[
+ ['Easy warm-up','60','High knees, butt kicks or a light jog in the hallway to raise your heart rate.'],
+ ['Leg swings, front to back','60','Hold the wall, 30 seconds each leg. Let the swing grow gradually.'],
+ ['Leg swings, side to side','60','Swing across your body and out wide, 30 seconds each leg.'],
+ ['Open and close the gate','60','Lift a knee, rotate it out wide, then reverse it back in. Alternate legs.'],
+ ['Walking lunge with twist','60','Long step, drop the back knee, rotate your chest over the front leg.'],
+ ['Lateral lunge (Cossack)','60','Sit into one hip with the other leg straight, toes up. Shift side to side.'],
+ ['Kneeling hip flexor','60','Back knee down, squeeze the glute and push the hips forward. 30 seconds each side.'],
+ ['90/90 hip switches','60','Seated, both knees bent at 90°. Rotate the knees side to side, chest tall.'],
+ ['Frog rock-backs','45','On hands and knees with knees wide. Rock hips back slowly for the groin.'],
+ ['Butterfly stretch','45','Seated, soles together. Gentle forward lean, no bouncing.'],
+ ['Inchworms','45','Walk hands out to a plank and back, keeping legs as straight as you comfortably can.'],
+ ['Ankles and calves','30','Ankle circles both ways, then a quick calf stretch against the wall.'],
+ ['Shoulders, wrists and neck','45','Arm circles, wrist rolls for glove and blocker, slow neck turns.'],
+ ['Butterfly drops and recoveries','45','In your stance, drop to a butterfly and pop back up. Smooth and controlled.']
+].map(([n,t,d])=>({n,t:+t,d}));
+let si=0,left=ST[0].t,tick=null,ac=null,lock=null;
+const total=ST.reduce((a,s)=>a+s.t,0);
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+$('#steps').innerHTML=ST.map((s,i)=>`<li data-i="${i}"><b>${i+1}. ${esc(s.n)}</b><span class="t">${mmss(s.t)}</span><p>${esc(s.d)}</p></li>`).join('');
+function beep(){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+/* keep the screen awake while the timer runs */
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}
+ else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&tick)wake(true)});
+function stop(){clearInterval(tick);tick=null;wake(false)}
+function paint(){const s=ST[si];$('#t-step').textContent=`Step ${si+1} of ${ST.length} · ${mmss(total)} total`;$('#t-name').textContent=s.n;$('#t-desc').textContent=s.d;
+ $('#t-left').textContent=mmss(left);$('#arc').setAttribute('stroke-dashoffset',(414.7*(1-left/s.t)).toFixed(1));
+ $('#t-go').textContent=tick?'Pause':(left===0&&si===ST.length-1?'Done':'Start');
+ document.querySelectorAll('#steps li').forEach((li,i)=>{li.className=i===si?'on':i<si?'done':''})}
+function go(i){si=Math.max(0,Math.min(ST.length-1,i));left=ST[si].t;paint()}
+$('#t-go').addEventListener('click',()=>{if(tick){stop();paint();return}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ if(left===0)go(0);
+ wake(true);
+ tick=setInterval(()=>{left--;if(left<=0){beep();if(si<ST.length-1){si++;left=ST[si].t}else{stop();left=0;toast('Warm-up done. Go stop some pucks.')}}paint()},1000);paint()});
+$('#t-prev').addEventListener('click',()=>go(si-1));$('#t-next').addEventListener('click',()=>go(si+1));
+$('#t-reset').addEventListener('click',()=>{stop();go(0)});
+$('#steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li&&!tick)go(+li.dataset.i)});
+paint();
+
+/* ---------- routing + wiring ---------- */
+$('#filter').addEventListener('change',e=>{filter=e.target.value;lsSet('crease.filter',filter);renderAll()});
+$('#groups').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;filter=tr.dataset.g;lsSet('crease.filter',filter);renderAll()});
+$('#metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;metric=b.dataset.m;
+ document.querySelectorAll('#metric button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cap').textContent='Tap the chart to see a session.';drawChart()});
+const VIEWS=['stats','log','history','stretch'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'stats';
+ VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',false));
+ document.querySelector(`nav a[data-v=${v}]`).setAttribute('aria-current','page');if(v==='log')renderLog();if(v==='stats')drawChart()}
+function renderAll(){if(!GROUPS.includes(filter))filter='All';renderBoard();renderGroups();renderHistory();drawChart()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+// pad the sticky tabs under the phone's status bar once they reach the top
+new IntersectionObserver(([e])=>$('#nav').classList.toggle('stuck',!e.isIntersecting)).observe($('.board'));
+renderAll();route();
+
+/* ---------- app install + offline ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function setSync(t){$('#sync').textContent=t}
+setSync(standalone?'Saved on this device · works offline.':ios?'Saved on this device. To install: tap Share, then Add to Home Screen.':'Saved on this device.');
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('#install').hidden=false});
+$('#install').addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('#install').hidden=true});
+addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('Crease Log installed')});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
