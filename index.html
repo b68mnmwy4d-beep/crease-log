@@ -54,8 +54,9 @@ input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1
 .sync{font-size:13px;color:#8fa9bf;margin-top:6px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:0}
 nav.stuck{padding-top:var(--sat)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:8px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding-block:8px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:0 2px;white-space:nowrap}
+@media(max-width:420px){nav a{font-size:14px}}
 nav a[aria-current=page]{background:var(--board);color:#fff}
 main{padding:18px 0 calc(60px + var(--sab))}
 section[hidden]{display:none}
@@ -78,6 +79,28 @@ tbody tr{cursor:pointer}tbody tr.on td{background:var(--soft)}
 .bests div{background:var(--soft);border-radius:10px;padding:10px}
 .bests .num{font-size:28px;line-height:1.1}
 .bests small{color:var(--muted);font-size:13px}
+.totals{grid-template-columns:repeat(3,minmax(0,1fr))}.totals .num{white-space:nowrap;font-size:clamp(20px,6.4vw,28px)}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.trohead{background:var(--board);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.trohead .num{font-size:clamp(44px,12vw,60px);line-height:1}
+.trohead .num small{font-size:22px;color:#9fb6ca}
+.trohead h3{color:#9fb6ca;font-family:Inter,sans-serif;font-size:13px;font-weight:600;margin:0 0 4px}
+.trohead ul{list-style:none;margin:0;padding:0;font-size:14px;color:#d6e2ec}
+.trohead li{padding:3px 0}.trohead li b{color:#fff}
+.tro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tro .card{margin:0;display:flex;flex-direction:column}
+.tro h3{margin:0}.tro .d{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.medals{display:grid;gap:6px;margin:12px 0 10px}
+.medal{text-align:center;border-radius:10px;padding:8px 4px 6px;background:var(--soft);border:1px solid transparent}
+.medal svg{width:32px;height:32px;display:block;margin:0 auto 2px;color:var(--line)}
+.medal b{display:block;font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;line-height:1.1;color:var(--muted);white-space:nowrap}
+.medal small{font-size:13px;color:var(--muted)}
+.medal.t0 svg{color:#c47a3c}.medal.t1 svg{color:#a3b2bf}.medal.t2 svg{color:#e2a812}
+.medal.t0,.medal.t1,.medal.t2{border-color:var(--line);background:var(--card)}
+.medal.t0 b,.medal.t1 b,.medal.t2 b{color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.prog{font-size:14px;color:var(--muted);margin-top:6px}
+.prog.done{color:var(--green);font-weight:600}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
 label{display:block;font-size:14px;font-weight:600;color:var(--muted)}
 label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
@@ -124,7 +147,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .steps li.done{opacity:.55}
 .steps b{font-weight:600}.steps .t{font-family:"Barlow Condensed";font-weight:700;font-size:18px;white-space:nowrap}
 .steps p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%) translateY(calc(120px + var(--sab)));background:var(--board);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%) translateY(calc(120px + var(--sab)));background:var(--board);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){.cells{grid-template-columns:1fr 1fr}.cell.big{grid-column:1/-1}
@@ -153,10 +176,13 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
  </div>
 </header>
 <nav id="nav"><div class="wrap">
- <a href="#stats" data-v="stats">Stats</a><a href="#log" data-v="log">Log</a><a href="#history" data-v="history">History</a><a href="#stretch" data-v="stretch">Stretch</a>
+ <a href="#stats" data-v="stats">Stats</a><a href="#log" data-v="log">Log</a><a href="#history" data-v="history">History</a><a href="#trophies" data-v="trophies">Trophies</a><a href="#stretch" data-v="stretch">Stretch</a>
 </div></nav>
 <main class="wrap">
  <section id="v-stats">
+  <div class="card"><div class="ghead" style="margin:0"><h3 id="car-h">Career totals</h3></div>
+   <div class="bests totals" id="career"></div>
+   <p class="note">Time played counts only games where you entered minutes.</p></div>
   <div class="card">
    <div class="ghead"><h3>Long-run trend</h3>
     <div class="seg" id="metric"><button data-m="sv" aria-pressed="true">Save %</button><button data-m="gaa" aria-pressed="false">GAA</button></div></div>
@@ -180,6 +206,12 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
    </details>
   </div>
  </section>
+ <section id="v-trophies" hidden>
+  <h2>Trophies</h2>
+  <div class="trohead" id="trohead"></div>
+  <div class="tro" id="tro"></div>
+  <p class="note">Trophies count every group, whatever the filter at the top says. Night save % trophies need 15 or more shots that night.</p>
+ </section>
  <section id="v-stretch" hidden>
   <h2>Pre-game goalie warm-up</h2>
   <p class="muted" style="margin-top:0">About 12 minutes, mostly dynamic movement to open the hips, groin and hamstrings for butterfly work. Move smoothly and never push into pain.</p>
@@ -195,6 +227,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
  </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10v2h4v3.5A4.5 4.5 0 0 1 16.6 12a5.5 5.5 0 0 1-3.6 3.4V18h3a1 1 0 0 1 1 1v3H7v-3a1 1 0 0 1 1-1h3v-2.6A5.5 5.5 0 0 1 7.4 12 4.5 4.5 0 0 1 3 7.5V4h4V2zm0 4H5v1.5A2.5 2.5 0 0 0 7 10V6zm10 0v4a2.5 2.5 0 0 0 2-2.5V6h-2z"/></symbol></svg>
 <script>
 {
 const GROUPS=['Weum','Rob Hockey','Coaches','Tom Hockey','Other'];
@@ -233,7 +266,7 @@ function streaks(games){let prev=null,run=0,bestW=0,bestL=0;
  return{cur:prev,cn:run,bestW,bestL}}
 const rec=a=>`${a.W}–${a.L}–${a.T}`;
 
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2200)}
+function toast(t,ms=2200){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),ms)}
 
 /* ---------- scoreboard + stats ---------- */
 function renderBoard(){
@@ -283,6 +316,68 @@ chart.addEventListener('pointerdown',e=>{if(!geo)return;const r=chart.getBoundin
  let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(geo.x(i)-px);if(d<bd){bd=d;bi=i}});
  const p=pts[bi],h=$('#hair');h.setAttribute('x1',geo.x(bi));h.setAttribute('x2',geo.x(bi));h.setAttribute('opacity','.5');
  $('#cap').textContent=`${fmtDate(p.d)} · ${p.grp} · ${metric==='sv'?'SV% '+fmtSv(p.v):'GAA '+fmtGaa(p.v)} · ${p.a.n} game${p.a.n>1?'s':''}, ${rec(p.a)}`});
+
+/* ---------- career totals ---------- */
+const fmtTime=m=>{m=Math.round(m);return m?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:'0h'};
+function renderCareer(){const list=sessions.filter(inFilter),a=agg(list);let m=0;for(const x of list)m+=tot(x).m;
+ $('#car-h').textContent=`Career totals · ${filter==='All'?'Overall':filter}`;
+ const cells=[[fmtTime(m),'Time played'],[(a.s-a.g).toLocaleString(),'Saves'],[a.s.toLocaleString(),'Shots faced'],
+  [a.g.toLocaleString(),'Goals against'],[a.n,'Games'],[list.length,'Ice times']];
+ $('#career').innerHTML=cells.map(([v,l])=>`<div><div class="num">${esc(v)}</div><small>${l}</small></div>`).join('')}
+
+/* ---------- trophies ---------- */
+const TIER=['Bronze','Silver','Gold'],NIGHT_MIN=15,MAIN=GROUPS.filter(g=>g!=='Other');
+const ratio=(v,t)=>Math.max(0,Math.min(1,(v||0)/t));
+const FAM=[
+ {k:'sv',n:'Night save %',d:`Finish a night at this save % or better, facing ${NIGHT_MIN}+ shots.`,t:[.85,.9,.95],f:v=>v?fmtSv(v):'—',p:(v,t)=>v?Math.max(0,Math.min(1,(v-.75)/(t-.75))):0},
+ {k:'saves',n:'Saves in a night',d:'Make this many saves in one ice time.',t:[25,35,50],f:v=>v+' saves'},
+ {k:'nightW',n:'Win streak in a night',d:'Win this many games in a row on one night.',t:[2,3,4],f:v=>v+' in a row'},
+ {k:'grpW',n:'Group win streak',d:'Win this many in a row with one group, across nights. A loss or tie resets it.',t:[3,5,10],f:v=>v+' in a row'},
+ {k:'so',n:'Shutouts',d:'Games with zero goals against.',t:[1,5,10],f:v=>v+(v===1?' shutout':' shutouts')},
+ {k:'careerSv',n:'Career saves',d:'Total saves across every ice time.',t:[250,1000,2500],f:v=>v.toLocaleString()+' saves'},
+ {k:'hrs',n:'Time in the crease',d:'Hours played, from games with minutes entered.',t:[10,25,50],f:v=>(Math.floor(v*10)/10)+' h'},
+ {k:'n',n:'Rink rat',d:'Ice times logged.',t:[10,25,50],f:v=>v+' ice times'},
+ {k:'warm',n:'Warmed up',d:'Finish the full warm-up on the Stretch tab.',t:[5,15,30],f:v=>v+' warm-ups'},
+ {k:'groups',n:'Every locker room',d:`Play an ice time with each group: ${MAIN.join(', ')}.`,t:[MAIN.length],f:v=>`${v} of ${MAIN.length} groups`},
+ {k:'marathon',n:'Marathon',d:'Play 90 minutes or more in one ice time.',t:[90],f:v=>v+' min'},
+ {k:'perfect',n:'Clean sheet night',d:`A whole night with zero goals against, facing ${NIGHT_MIN}+ shots.`,t:[1],L:['Clean sheet'],f:v=>v?'Done':'Not yet'},
+ {k:'bounce',n:'Bounce back',d:`Follow a night under .850 with a night at .900 or better (${NIGHT_MIN}+ shots both nights).`,t:[1],L:['Bounced back'],f:v=>v?'Done':'Not yet'}
+];
+const tierOf=(F,i)=>F.t.length===1?2:i;
+const label=(F,i)=>F.L?F.L[i]:F.f(F.t[i]).replace(/ (saves?|shutouts?|ice times|warm-ups|in a row)$/,'');
+/* replay the log in date order, noting the date each trophy was first reached */
+function trophies(){const list=[...sessions].sort(byDate),warm=[...lsGet('crease.warmups',[])].sort();
+ const v={sv:0,saves:0,nightW:0,grpW:0,grpG:'',so:0,careerSv:0,hrs:0,n:0,warm:warm.length,groups:0,marathon:0,perfect:0,bounce:0};
+ const earned={},runs={},seen=new Set();let prev=null;
+ for(const s of list){const t=tot(s),gs=s.games||[],sv=t.s>=NIGHT_MIN?(t.s-t.ga)/t.s:null;
+  if(sv!=null){v.sv=Math.max(v.sv,sv);if(prev!=null&&prev<.85&&sv>=.9)v.bounce=1;prev=sv;if(t.ga===0)v.perfect=1}
+  v.saves=Math.max(v.saves,t.s-t.ga);v.nightW=Math.max(v.nightW,streaks(gs).bestW);
+  for(const g of gs){if(!g.r)continue;runs[s.group]=g.r==='W'?(runs[s.group]||0)+1:0;if(runs[s.group]>v.grpW){v.grpW=runs[s.group];v.grpG=s.group}}
+  v.so+=agg([s]).so;v.careerSv+=t.s-t.ga;v.hrs+=t.m/60;v.n++;v.marathon=Math.max(v.marathon,t.m);
+  if(MAIN.includes(s.group))seen.add(s.group);v.groups=seen.size;
+  for(const F of FAM)if(F.k!=='warm')F.t.forEach((th,i)=>{const key=F.k+':'+i;if(!earned[key]&&v[F.k]>=th)earned[key]=s.date})}
+ FAM.find(F=>F.k==='warm').t.forEach((th,i)=>{if(warm.length>=th)earned['warm:'+i]=warm[th-1]});
+ return{v,earned}}
+let known=null;
+function renderTrophies(){const {v,earned}=trophies();let got=0,total=0;const near=[];
+ $('#tro').innerHTML=FAM.map(F=>{const val=v[F.k]||0,next=F.t.findIndex((_,i)=>!earned[F.k+':'+i]);
+  const medals=F.t.map((th,i)=>{total++;const d=earned[F.k+':'+i];if(d)got++;const tr=tierOf(F,i);
+   return `<div class="medal${d?' t'+tr:''}"><svg><use href="#cup"/></svg><b>${esc(label(F,i))}</b><small>${d?'Won '+esc(shortDate(d)):F.t.length>1?TIER[tr]:'Locked'}</small></div>`}).join('');
+  let prog,pct;
+  if(next<0){pct=1;prog=F.L?`<div class="prog done">Won</div>`:`<div class="prog done">All earned · best ${esc(F.f(val))}${F.k==='grpW'&&v.grpG?' with '+esc(v.grpG):''}</div>`}
+  else{const th=F.t[next];pct=F.p?F.p(val,th):ratio(val,th);
+   if(!F.L)near.push({F,i:next,pct});
+   prog=F.L?`<div class="prog">Not yet</div>`:`<div class="prog">Best ${esc(F.f(val))}${F.k==='grpW'&&v.grpG?' ('+esc(v.grpG)+')':''} · next: ${esc(F.f(th))}</div>`}
+  return `<article class="card"><h3>${esc(F.n)}</h3><p class="d">${esc(F.d)}</p>
+   <div class="medals" style="grid-template-columns:repeat(${F.t.length},minmax(0,1fr))">${medals}</div>
+   <div class="bar" role="progressbar" aria-label="${esc(F.n)} progress" aria-valuenow="${Math.round(pct*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(pct*100).toFixed(1)}%"></i></div>${prog}</article>`}).join('');
+ near.sort((a,b)=>b.pct-a.pct);
+ $('#trohead').innerHTML=`<div class="num">${got}<small> / ${total}</small></div><div><h3>${got?'Trophies won · closest next':'Closest to winning'}</h3><ul>${near.slice(0,3).map(x=>`<li><b>${esc(x.F.n)}</b> · ${esc(label(x.F,x.i))} · ${Math.round(x.pct*100)}%</li>`).join('')||'<li>Every trophy won. Legend.</li>'}</ul></div>`;
+ const keys=Object.keys(earned);
+ if(known){const fresh=keys.filter(k=>!known.has(k));
+  if(fresh.length===1){const [fk,i]=fresh[0].split(':'),F=FAM.find(x=>x.k===fk);toast(`Trophy won: ${F.n} · ${label(F,+i)}`,4000)}
+  else if(fresh.length>1)toast(`${fresh.length} new trophies won`,4000)}
+ known=new Set(keys)}
 
 /* ---------- history ---------- */
 function nightTrend(games){const st=streaks(games);
@@ -377,7 +472,7 @@ $('#hist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]')
 $('#exp').addEventListener('click',async()=>{
  if(!sessions.length){toast('Nothing to export yet');return}
  const name=`crease-log-${today()}.json`;
- const blob=new Blob([JSON.stringify({app:'crease-log',format:1,exported:new Date().toISOString(),sessions},null,1)],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({app:'crease-log',format:1,exported:new Date().toISOString(),sessions,warmups:lsGet('crease.warmups',[])},null,1)],{type:'application/json'});
  try{const file=new File([blob],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Crease Log backup'});return}}
  catch(e){if(e.name==='AbortError')return}
@@ -387,7 +482,7 @@ $('#imp').addEventListener('click',()=>$('#impf').click());
 $('#impf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;importText(await f.text())});
 $('#pastego').addEventListener('click',()=>{const t=$('#pastetxt');if(!t.value.trim()){toast('Paste a backup first');return}if(importText(t.value))t.value=''});
 function importText(text){
- let list;try{const j=JSON.parse(text.trim());list=Array.isArray(j)?j:j.sessions}catch(err){toast('That isn’t a Crease Log backup');return false}
+ let list,warm;try{const j=JSON.parse(text.trim());list=Array.isArray(j)?j:j.sessions;warm=Array.isArray(j.warmups)?j.warmups.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)):null}catch(err){toast('That isn’t a Crease Log backup');return false}
  if(!Array.isArray(list)){toast('That isn’t a Crease Log backup');return false}
  const ok=list.filter(s=>s&&typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Array.isArray(s.games));
  const next=[...sessions];let added=0,updated=0;
@@ -395,6 +490,7 @@ function importText(text){
   const i=next.findIndex(x=>x.id===id);
   if(i<0){next.push(clean);added++}else if((+clean.updated||0)>(+next[i].updated||0)){next[i]=clean;updated++}}
  try{commit(next)}catch(err){toast('Couldn’t import, storage is full');return false}
+ if(warm&&warm.length>lsGet('crease.warmups',[]).length)lsSet('crease.warmups',warm.sort());
  renderAll();toast(added||updated?`Imported ${added} new${updated?`, updated ${updated}`:''}`:'Already up to date');return true}
 
 /* ---------- stretch routine ---------- */
@@ -434,7 +530,7 @@ $('#t-go').addEventListener('click',()=>{if(tick){stop();paint();return}
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
  if(left===0)go(0);
  wake(true);
- tick=setInterval(()=>{left--;if(left<=0){beep();if(si<ST.length-1){si++;left=ST[si].t}else{stop();left=0;toast('Warm-up done. Go stop some pucks.')}}paint()},1000);paint()});
+ tick=setInterval(()=>{left--;if(left<=0){beep();if(si<ST.length-1){si++;left=ST[si].t}else{stop();left=0;const w=lsGet('crease.warmups',[]);w.push(today());lsSet('crease.warmups',w);toast('Warm-up done. Go stop some pucks.');renderAll()}}paint()},1000);paint()});
 $('#t-prev').addEventListener('click',()=>go(si-1));$('#t-next').addEventListener('click',()=>go(si+1));
 $('#t-reset').addEventListener('click',()=>{stop();go(0)});
 $('#steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li&&!tick)go(+li.dataset.i)});
@@ -445,11 +541,11 @@ $('#filter').addEventListener('change',e=>{filter=e.target.value;lsSet('crease.f
 $('#groups').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;filter=tr.dataset.g;lsSet('crease.filter',filter);renderAll()});
 $('#metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;metric=b.dataset.m;
  document.querySelectorAll('#metric button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cap').textContent='Tap the chart to see a session.';drawChart()});
-const VIEWS=['stats','log','history','stretch'];
+const VIEWS=['stats','log','history','trophies','stretch'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'stats';
  VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',false));
  document.querySelector(`nav a[data-v=${v}]`).setAttribute('aria-current','page');if(v==='log')renderLog();if(v==='stats')drawChart()}
-function renderAll(){if(!GROUPS.includes(filter))filter='All';renderBoard();renderGroups();renderHistory();drawChart()}
+function renderAll(){if(!GROUPS.includes(filter))filter='All';renderBoard();renderCareer();renderGroups();renderHistory();renderTrophies();drawChart()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 // pad the sticky tabs under the phone's status bar once they reach the top
 new IntersectionObserver(([e])=>$('#nav').classList.toggle('stuck',!e.isIntersecting)).observe($('.board'));
