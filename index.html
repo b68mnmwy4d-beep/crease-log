@@ -83,7 +83,7 @@ tbody tr{cursor:pointer}tbody tr.on td{background:var(--soft)}
 .note{font-size:13px;color:var(--muted);margin:8px 0 0}
 .trohead{background:var(--board);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .trohead .num{font-size:clamp(44px,12vw,60px);line-height:1}
-.trohead .num small{font-size:22px;color:#9fb6ca}
+.trohead .num small{font-size:20px;color:#9fb6ca;margin-left:4px}
 .trohead h3{color:#9fb6ca;font-family:Inter,sans-serif;font-size:13px;font-weight:600;margin:0 0 4px}
 .trohead ul{list-style:none;margin:0;padding:0;font-size:14px;color:#d6e2ec}
 .trohead li{padding:3px 0}.trohead li b{color:#fff}
@@ -91,7 +91,8 @@ tbody tr{cursor:pointer}tbody tr.on td{background:var(--soft)}
 .tro .card{margin:0;display:flex;flex-direction:column}
 .tro h3{margin:0}.tro .d{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .medals{display:grid;gap:6px;margin:12px 0 10px}
-.medal{text-align:center;border-radius:10px;padding:8px 4px 6px;background:var(--soft);border:1px solid transparent}
+.medal{position:relative;text-align:center;border-radius:10px;padding:8px 4px 6px;background:var(--soft);border:1px solid transparent}
+.medal .x{position:absolute;top:5px;right:6px;font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:15px;line-height:1;background:var(--red);color:#fff;border-radius:99px;padding:3px 7px}
 .medal svg{width:32px;height:32px;display:block;margin:0 auto 2px;color:var(--line)}
 .medal b{display:block;font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;line-height:1.1;color:var(--muted);white-space:nowrap}
 .medal small{font-size:13px;color:var(--muted)}
@@ -210,7 +211,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
   <h2>Trophies</h2>
   <div class="trohead" id="trohead"></div>
   <div class="tro" id="tro"></div>
-  <p class="note">Trophies count every group, whatever the filter at the top says. Night save % trophies need 15 or more shots that night.</p>
+  <p class="note">Every trophy can be won again: the red badge shows how many times. Trophies count every group, whatever the filter at the top says. Night save % and clean sheet trophies need 15 or more shots that night.</p>
  </section>
  <section id="v-stretch" hidden>
   <h2>Pre-game goalie warm-up</h2>
@@ -325,59 +326,74 @@ function renderCareer(){const list=sessions.filter(inFilter),a=agg(list);let m=0
   [a.g.toLocaleString(),'Goals against'],[a.n,'Games'],[list.length,'Ice times']];
  $('#career').innerHTML=cells.map(([v,l])=>`<div><div class="num">${esc(v)}</div><small>${l}</small></div>`).join('')}
 
-/* ---------- trophies ---------- */
+/* ---------- trophies ----------
+   Every trophy can be won again:
+   night  – each ice time that reaches the level wins it once
+   streak – each run of group wins that reaches the level wins it once
+   sum    – career totals win it again every time they grow by the level (every 250 saves, every 10 h…)
+   warm   – same as sum, counted from finished warm-ups */
 const TIER=['Bronze','Silver','Gold'],NIGHT_MIN=15,MAIN=GROUPS.filter(g=>g!=='Other');
 const ratio=(v,t)=>Math.max(0,Math.min(1,(v||0)/t));
 const FAM=[
- {k:'sv',n:'Night save %',d:`Finish a night at this save % or better, facing ${NIGHT_MIN}+ shots.`,t:[.85,.9,.95],f:v=>v?fmtSv(v):'—',p:(v,t)=>v?Math.max(0,Math.min(1,(v-.75)/(t-.75))):0},
- {k:'saves',n:'Saves in a night',d:'Make this many saves in one ice time.',t:[25,35,50],f:v=>v+' saves'},
- {k:'nightW',n:'Win streak in a night',d:'Win this many games in a row on one night.',t:[2,3,4],f:v=>v+' in a row'},
- {k:'grpW',n:'Group win streak',d:'Win this many in a row with one group, across nights. A loss or tie resets it.',t:[3,5,10],f:v=>v+' in a row'},
- {k:'so',n:'Shutouts',d:'Games with zero goals against.',t:[1,5,10],f:v=>v+(v===1?' shutout':' shutouts')},
- {k:'careerSv',n:'Career saves',d:'Total saves across every ice time.',t:[250,1000,2500],f:v=>v.toLocaleString()+' saves'},
- {k:'hrs',n:'Time in the crease',d:'Hours played, from games with minutes entered.',t:[10,25,50],f:v=>(Math.floor(v*10)/10)+' h'},
- {k:'n',n:'Rink rat',d:'Ice times logged.',t:[10,25,50],f:v=>v+' ice times'},
- {k:'warm',n:'Warmed up',d:'Finish the full warm-up on the Stretch tab.',t:[5,15,30],f:v=>v+' warm-ups'},
- {k:'groups',n:'Every locker room',d:`Play an ice time with each group: ${MAIN.join(', ')}.`,t:[MAIN.length],f:v=>`${v} of ${MAIN.length} groups`},
- {k:'marathon',n:'Marathon',d:'Play 90 minutes or more in one ice time.',t:[90],f:v=>v+' min'},
- {k:'perfect',n:'Clean sheet night',d:`A whole night with zero goals against, facing ${NIGHT_MIN}+ shots.`,t:[1],L:['Clean sheet'],f:v=>v?'Done':'Not yet'},
- {k:'bounce',n:'Bounce back',d:`Follow a night under .850 with a night at .900 or better (${NIGHT_MIN}+ shots both nights).`,t:[1],L:['Bounced back'],f:v=>v?'Done':'Not yet'}
+ {k:'sv',m:'night',n:'Night save %',d:`Won every night you finish at this save % or better, facing ${NIGHT_MIN}+ shots.`,t:[.85,.9,.95],f:v=>v>0?fmtSv(v):'—',p:(v,t)=>v>0?Math.max(0,Math.min(1,(v-.75)/(t-.75))):0},
+ {k:'saves',m:'night',n:'Saves in a night',d:'Won every ice time you make this many saves.',t:[25,35,50],f:v=>v+' saves'},
+ {k:'nightW',m:'night',n:'Win streak in a night',d:'Won every night you win this many games in a row.',t:[2,3,4],f:v=>v+' in a row'},
+ {k:'grpW',m:'streak',n:'Group win streak',d:'Won every time a run of wins with one group reaches this length. A loss or tie starts a new run.',t:[3,5,10],f:v=>v+' in a row'},
+ {k:'marathon',m:'night',n:'Marathon',d:'Won every ice time at least this long.',t:[75,90,120],f:v=>v+' min'},
+ {k:'so',m:'sum',n:'Shutouts',d:'Won again each time your shutout total grows by this many.',t:[1,5,10],f:v=>v+(v===1?' shutout':' shutouts')},
+ {k:'careerSv',m:'sum',n:'Career saves',d:'Won again for every this many career saves.',t:[250,1000,2500],f:v=>v.toLocaleString()+' saves'},
+ {k:'hrs',m:'sum',n:'Time in the crease',d:'Won again for every this many hours played (games with minutes entered).',t:[10,25,50],f:v=>(Math.floor(v*10)/10)+' h'},
+ {k:'n',m:'sum',n:'Rink rat',d:'Won again for every this many ice times logged.',t:[10,25,50],f:v=>v+' ice times'},
+ {k:'groups',m:'sum',n:'Every locker room',d:`One round is an ice time with each of ${MAIN.join(', ')}. Won again for every this many rounds.`,t:[1,5,10],f:v=>v+(v===1?' round':' rounds')},
+ {k:'warm',m:'warm',n:'Warmed up',d:'Won again for every this many full warm-ups finished on the Stretch tab.',t:[5,15,30],f:v=>v+' warm-ups'},
+ {k:'perfect',m:'night',n:'Clean sheet night',d:`Won every night with zero goals against, facing ${NIGHT_MIN}+ shots.`,t:[1],L:['Clean sheet'],f:v=>v?'Done':'Not yet'},
+ {k:'bounce',m:'night',n:'Bounce back',d:`Won every time a night under .850 is followed by a night at .900 or better (${NIGHT_MIN}+ shots both nights).`,t:[1],L:['Bounced back'],f:v=>v?'Done':'Not yet'}
 ];
 const tierOf=(F,i)=>F.t.length===1?2:i;
-const label=(F,i)=>F.L?F.L[i]:F.f(F.t[i]).replace(/ (saves?|shutouts?|ice times|warm-ups|in a row)$/,'');
-/* replay the log in date order, noting the date each trophy was first reached */
+const label=(F,i)=>F.L?F.L[i]:F.f(F.t[i]).replace(/ (saves?|shutouts?|ice times|warm-ups|in a row|rounds?)$/,'');
+/* replay the log in date order and count every win, with the first and latest date */
 function trophies(){const list=[...sessions].sort(byDate),warm=[...lsGet('crease.warmups',[])].sort();
- const v={sv:0,saves:0,nightW:0,grpW:0,grpG:'',so:0,careerSv:0,hrs:0,n:0,warm:warm.length,groups:0,marathon:0,perfect:0,bounce:0};
- const earned={},runs={},seen=new Set();let prev=null;
+ const v={sv:0,saves:0,nightW:0,grpW:0,grpG:'',marathon:0,perfect:0,bounce:0,so:0,careerSv:0,hrs:0,n:0,groups:0,warm:warm.length};
+ const wins={},runs={},per={};let prev=null;
+ const add=(key,date,c=1)=>{if(c<=0)return;const w=wins[key]||(wins[key]={n:0,first:date,last:date});w.n+=c;w.last=date};
  for(const s of list){const t=tot(s),gs=s.games||[],sv=t.s>=NIGHT_MIN?(t.s-t.ga)/t.s:null;
-  if(sv!=null){v.sv=Math.max(v.sv,sv);if(prev!=null&&prev<.85&&sv>=.9)v.bounce=1;prev=sv;if(t.ga===0)v.perfect=1}
-  v.saves=Math.max(v.saves,t.s-t.ga);v.nightW=Math.max(v.nightW,streaks(gs).bestW);
-  for(const g of gs){if(!g.r)continue;runs[s.group]=g.r==='W'?(runs[s.group]||0)+1:0;if(runs[s.group]>v.grpW){v.grpW=runs[s.group];v.grpG=s.group}}
-  v.so+=agg([s]).so;v.careerSv+=t.s-t.ga;v.hrs+=t.m/60;v.n++;v.marathon=Math.max(v.marathon,t.m);
-  if(MAIN.includes(s.group))seen.add(s.group);v.groups=seen.size;
-  for(const F of FAM)if(F.k!=='warm')F.t.forEach((th,i)=>{const key=F.k+':'+i;if(!earned[key]&&v[F.k]>=th)earned[key]=s.date})}
- FAM.find(F=>F.k==='warm').t.forEach((th,i)=>{if(warm.length>=th)earned['warm:'+i]=warm[th-1]});
- return{v,earned}}
+  const night={sv:sv??0,saves:t.s-t.ga,nightW:streaks(gs).bestW,marathon:t.m,perfect:sv!=null&&t.ga===0?1:0,bounce:sv!=null&&prev!=null&&prev<.85&&sv>=.9?1:0};
+  if(sv!=null)prev=sv;
+  for(const F of FAM)if(F.m==='night'){const x=night[F.k];v[F.k]=Math.max(v[F.k],x);F.t.forEach((th,i)=>{if(x>=th)add(F.k+':'+i,s.date)})}
+  const G=FAM.find(F=>F.k==='grpW');
+  for(const g of gs){if(!g.r)continue;const r=runs[s.group]=g.r==='W'?(runs[s.group]||0)+1:0;
+   if(r>v.grpW){v.grpW=r;v.grpG=s.group}G.t.forEach((th,i)=>{if(r===th)add('grpW:'+i,s.date)})}
+  const before={...v};
+  v.so+=agg([s]).so;v.careerSv+=t.s-t.ga;v.hrs+=t.m/60;v.n++;
+  if(MAIN.includes(s.group))per[s.group]=(per[s.group]||0)+1;v.groups=Math.min(...MAIN.map(g=>per[g]||0));
+  for(const F of FAM)if(F.m==='sum')F.t.forEach((th,i)=>add(F.k+':'+i,s.date,Math.floor(v[F.k]/th+1e-9)-Math.floor(before[F.k]/th+1e-9)))}
+ FAM.find(F=>F.k==='warm').t.forEach((th,i)=>warm.forEach((d,j)=>{if((j+1)%th===0)add('warm:'+i,d)}));
+ return{v,wins,per}}
 let known=null;
-function renderTrophies(){const {v,earned}=trophies();let got=0,total=0;const near=[];
- $('#tro').innerHTML=FAM.map(F=>{const val=v[F.k]||0,next=F.t.findIndex((_,i)=>!earned[F.k+':'+i]);
-  const medals=F.t.map((th,i)=>{total++;const d=earned[F.k+':'+i];if(d)got++;const tr=tierOf(F,i);
-   return `<div class="medal${d?' t'+tr:''}"><svg><use href="#cup"/></svg><b>${esc(label(F,i))}</b><small>${d?'Won '+esc(shortDate(d)):F.t.length>1?TIER[tr]:'Locked'}</small></div>`}).join('');
-  let prog,pct;
-  if(next<0){pct=1;prog=F.L?`<div class="prog done">Won</div>`:`<div class="prog done">All earned · best ${esc(F.f(val))}${F.k==='grpW'&&v.grpG?' with '+esc(v.grpG):''}</div>`}
-  else{const th=F.t[next];pct=F.p?F.p(val,th):ratio(val,th);
-   if(!F.L)near.push({F,i:next,pct});
-   prog=F.L?`<div class="prog">Not yet</div>`:`<div class="prog">Best ${esc(F.f(val))}${F.k==='grpW'&&v.grpG?' ('+esc(v.grpG)+')':''} · next: ${esc(F.f(th))}</div>`}
+function renderTrophies(){const {v,wins,per}=trophies();let kinds=0,total=0,all=0;const near=[];
+ $('#tro').innerHTML=FAM.map(F=>{const val=v[F.k]||0,W=i=>wins[F.k+':'+i],next=F.t.findIndex((_,i)=>!W(i)),cnt=F.t.reduce((a,_,i)=>a+(W(i)?.n||0),0);
+  const medals=F.t.map((th,i)=>{total++;const w=W(i);if(w){kinds++;all+=w.n}const tr=tierOf(F,i);
+   return `<div class="medal${w?' t'+tr:''}">${w&&w.n>1?`<span class="x">×${w.n}</span>`:''}<svg><use href="#cup"/></svg><b>${esc(label(F,i))}</b><small>${w?(w.n>1?'Last ':'Won ')+esc(shortDate(w.last)):F.t.length>1?TIER[tr]:'Locked'}</small></div>`}).join('');
+  let pct,line,done=false;
+  const ext=F.k==='grpW'&&v.grpG?` (${v.grpG})`:'';
+  if(next>=0){const th=F.t[next];pct=F.p?F.p(val,th):ratio(val,th);
+   if(F.k==='groups'){const have=MAIN.filter(g=>(per[g]||0)>val).length;pct=have/MAIN.length;line=`Round ${val+1}: ${have} of ${MAIN.length} groups played`}
+   else line=F.L?'Not yet':`${F.m==='sum'||F.m==='warm'?'Now':'Best'} ${F.f(val)}${ext} · next: ${F.f(th)}`;
+   near.push({F,i:next,pct,again:false})}
+  else if(F.m==='sum'||F.m==='warm'){const g=F.t[F.t.length-1],nx=(Math.floor(val/g+1e-9)+1)*g;pct=(val-nx+g)/g;
+   line=F.k==='groups'?`Next Gold after ${nx} rounds`:`Now ${F.f(val)} · next Gold at ${F.f(nx)}`;near.push({F,i:F.t.length-1,pct,again:true})}
+  else{pct=1;done=true;line=`Won ${cnt} time${cnt===1?'':'s'} in all${F.L?'':' · best '+F.f(val)+ext}`}
   return `<article class="card"><h3>${esc(F.n)}</h3><p class="d">${esc(F.d)}</p>
    <div class="medals" style="grid-template-columns:repeat(${F.t.length},minmax(0,1fr))">${medals}</div>
-   <div class="bar" role="progressbar" aria-label="${esc(F.n)} progress" aria-valuenow="${Math.round(pct*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(pct*100).toFixed(1)}%"></i></div>${prog}</article>`}).join('');
+   <div class="bar" role="progressbar" aria-label="${esc(F.n)} progress" aria-valuenow="${Math.round(pct*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(pct*100).toFixed(1)}%"></i></div><div class="prog${done?' done':''}">${esc(line)}</div></article>`}).join('');
  near.sort((a,b)=>b.pct-a.pct);
- $('#trohead').innerHTML=`<div class="num">${got}<small> / ${total}</small></div><div><h3>${got?'Trophies won · closest next':'Closest to winning'}</h3><ul>${near.slice(0,3).map(x=>`<li><b>${esc(x.F.n)}</b> · ${esc(label(x.F,x.i))} · ${Math.round(x.pct*100)}%</li>`).join('')||'<li>Every trophy won. Legend.</li>'}</ul></div>`;
- const keys=Object.keys(earned);
- if(known){const fresh=keys.filter(k=>!known.has(k));
-  if(fresh.length===1){const [fk,i]=fresh[0].split(':'),F=FAM.find(x=>x.k===fk);toast(`Trophy won: ${F.n} · ${label(F,+i)}`,4000)}
-  else if(fresh.length>1)toast(`${fresh.length} new trophies won`,4000)}
- known=new Set(keys)}
+ $('#trohead').innerHTML=`<div class="num">${all}<small> won</small></div><div><h3>${kinds} of ${total} different trophies · closest next</h3><ul>${near.slice(0,3).map(x=>`<li><b>${esc(x.F.n)}</b> · ${esc(label(x.F,x.i))}${x.again?' again':''} · ${Math.round(x.pct*100)}%</li>`).join('')||'<li>Keep logging to win more.</li>'}</ul></div>`;
+ /* new-win alert: compare counts with the last render */
+ const now={};for(const k in wins)now[k]=wins[k].n;
+ if(known){const up=Object.keys(now).filter(k=>now[k]>(known[k]||0)),n=up.reduce((a,k)=>a+now[k]-(known[k]||0),0);
+  if(n===1){const [fk,i]=up[0].split(':'),F=FAM.find(x=>x.k===fk),c=now[up[0]];toast(c>1?`Trophy won again: ${F.n} · ${label(F,+i)} (×${c})`:`Trophy won: ${F.n} · ${label(F,+i)}`,4000)}
+  else if(n>1)toast(`${n} trophies won`,4000)}
+ known=now}
 
 /* ---------- history ---------- */
 function nightTrend(games){const st=streaks(games);
