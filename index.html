@@ -415,7 +415,10 @@ function gameLine(g){const s=+g.s||0,a=+g.g||0;if(a>s)return '<span style="color
  return `${s-a} saves · SV% ${fmtSv(s?(s-a)/s:null)}${+g.m>0?' · GAA '+fmtGaa(a*60/ +g.m):''}`}
 function tonight(){const a=agg([asSession(draft)]),st=streaks(draft.games),t=nightTrend(draft.games),over=a.g>a.s;
  return `<small style="color:#9fb6ca">${draft.type==='multi'?'Tonight so far':'This game'}</small><div class="num">${fmtSv(a.sv)} SV% · ${rec(a)}</div><div style="color:#b9cada;font-size:14px">${over?'<b style="color:#ff8a96">Goals against are more than shots faced.</b> ':''}${a.s-a.g} saves on ${a.s} shots · ${a.g} GA${a.gaa!=null?' · GAA '+fmtGaa(a.gaa):''}${t?' · '+t:''}${st.cur&&!t&&draft.games.length>1?' · last game '+st.cur:''}</div>`}
-function renderLog(){const d=draft,multi=d.type==='multi';
+/* an untouched new entry always starts on today's date */
+const isBlank=d=>!d.id&&!(d.notes||'').trim()&&!(+d.s)&&!(+d.m)&&(d.games||[]).every(g=>!(+g.s)&&!(+g.g)&&!(+g.m)&&!g.r);
+function renderLog(){if(isBlank(draft)&&draft.date!==today()){draft.date=today();keepDraft()}
+ const d=draft,multi=d.type==='multi';
  $('#v-log').innerHTML=`<h2>${d.id?'Edit ice time':'Log an ice time'}</h2>
  <div class="card"><div class="row2"><label>Date<input type="date" id="f-date" value="${esc(d.date)}"></label>
   <label>Group<select id="f-group">${GROUPS.map(g=>`<option${g===d.group?' selected':''}>${esc(g)}</option>`).join('')}</select></label></div>
