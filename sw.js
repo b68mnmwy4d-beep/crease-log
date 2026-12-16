@@ -1,6 +1,6 @@
 // Crease Log service worker: the app shell is cached so the app opens offline.
 // Bump VERSION whenever index.html or the icons change so phones pick up the update.
-const VERSION = 'crease-v7';
+const VERSION = 'crease-v9';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon.svg'];
 const FONTS = 'crease-fonts';

@@ -57,6 +57,7 @@ nav.stuck{padding-top:var(--sat)}
 nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding-block:8px}
 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:0 2px;white-space:nowrap}
 @media(max-width:420px){nav a{font-size:14px}}
+@media(max-width:360px){nav .wrap{gap:2px;padding-left:calc(8px + var(--sal));padding-right:calc(8px + var(--sar))}nav a{font-size:13px;padding:0}}
 nav a[aria-current=page]{background:var(--board);color:#fff}
 main{padding:18px 0 calc(60px + var(--sab))}
 section[hidden]{display:none}
@@ -154,6 +155,55 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%) translateY(calc(120px + var(--sab)));background:var(--board);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+html{scroll-padding-top:76px}
+.plinks{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;scrollbar-width:none}.plinks::-webkit-scrollbar{display:none}
+.plinks button{flex:none;border-radius:99px;font-size:14px;font-weight:600;padding:0 14px}
+.pe{margin:0;color:var(--muted)}
+.pd{margin:-2px 0 10px;font-size:14px;color:var(--muted)}
+.ghead{gap:8px}.ghead .eb{min-height:44px;color:var(--blue);font-weight:600;white-space:nowrap}
+.hs{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--muted);margin-left:4px;white-space:nowrap}
+.ghead select{width:auto}
+h2.sec{margin-top:20px}
+.goal{padding:10px 0;border-bottom:1px solid var(--line)}.goal:last-child{border-bottom:0;padding-bottom:0}
+.goal b{display:block;font-weight:600}.goal .bar{margin:6px 0 4px}.goal small{font-size:14px;color:var(--muted)}
+.goal.ok .bar i{background:var(--green)}.goal.ok small{color:var(--green);font-weight:600}
+.gform{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:10px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 56px 56px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow b{font-weight:600}.srow small{display:block;font-size:13px;color:var(--muted)}
+.sc{text-align:center}.sc .num{display:block;font-size:30px;line-height:1}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.rec{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;background:var(--soft);border:1px solid transparent;border-radius:10px;min-height:44px}
+button.rec:hover{border-color:var(--line)}
+.rec span{font-size:13px;color:var(--muted);font-weight:600}.rec b{font-size:28px;line-height:1.1}.rec small{font-size:13px;color:var(--muted)}
+.rec.off b{color:var(--muted)}
+.odo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:8px}
+.odo>div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.odo small{display:block;font-size:13px;color:var(--muted)}.odo .num{font-size:28px;line-height:1.1;white-space:nowrap}
+.odo .bar{margin:6px 0 4px;background:var(--card)}
+.mnav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center;margin-bottom:10px}
+.mnav b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:21px}
+.mnav button{padding:0;font-size:24px}
+button:disabled{opacity:.4;cursor:default}
+.up{color:var(--green);font-weight:600}.down{color:var(--red);font-weight:600}
+.vs td.best{color:var(--green);font-weight:700}
+tbody tr.ro{cursor:default}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:8px}
+.badge{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:2px;padding:12px 8px;background:var(--soft);border:2px solid transparent;border-radius:12px;min-height:124px}
+.badge svg{width:40px;height:40px;color:var(--line);margin-bottom:4px;flex:none}
+.badge b{font-size:15px;font-weight:600;line-height:1.25;color:var(--muted)}
+.badge small{font-size:13px;color:var(--muted);line-height:1.3}
+.badge.on{background:var(--card);border-color:var(--line)}.badge.on svg{color:var(--blue)}.badge.on b{color:var(--ink)}
+.badge.sel{border-color:var(--blue)}
+.yir{background:var(--board);color:#fff;border-radius:14px;padding:16px;margin-top:12px;border-bottom:4px solid var(--red)}
+.yir h3{color:#fff;font-size:26px;margin-bottom:12px}
+.ycells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr));gap:8px}
+.ycells .cell .num{font-size:clamp(19px,5.2vw,26px);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+.ycells .cell.hi .num{font-size:clamp(28px,8vw,40px);white-space:nowrap}
+.tag.warm{color:var(--green)}
+.sess{scroll-margin-top:96px}
+.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%,45%{box-shadow:0 0 0 3px var(--blue)}100%{box-shadow:0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;box-shadow:0 0 0 3px var(--blue)}}
 @media(max-width:600px){.cells{grid-template-columns:1fr 1fr}.cell.big{grid-column:1/-1}
  table{font-size:13px}.bests .num{font-size:24px}
  .timer{grid-template-columns:1fr;justify-items:center;text-align:center}}
@@ -176,11 +226,12 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
    <div class="cell"><small>Streak</small><div class="num" id="b-stk">—</div></div>
   </div>
   <p class="sub" id="b-sub">No games logged yet.</p>
+  <p class="sub" id="b-q" hidden></p>
   <div class="sync" id="sync">Saved on this device.</div>
  </div>
 </header>
 <nav id="nav"><div class="wrap">
- <a href="#stats" data-v="stats">Stats</a><a href="#log" data-v="log">Log</a><a href="#history" data-v="history">History</a><a href="#trophies" data-v="trophies">Trophies</a><a href="#stretch" data-v="stretch">Stretch</a>
+ <a href="#stats" data-v="stats">Stats</a><a href="#log" data-v="log">Log</a><a href="#history" data-v="history">History</a><a href="#progress" data-v="progress">Progress</a><a href="#stretch" data-v="stretch">Stretch</a>
 </div></nav>
 <main class="wrap">
  <section id="v-stats">
@@ -195,7 +246,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
    <div class="cap" id="cap">Tap the chart to see a session.</div>
   </div>
   <div class="card"><h3>By group</h3><p class="muted" style="margin:0 0 6px;font-size:14px">Tap a row to filter everything to that group.</p>
-   <div class="scroll"><table><thead><tr><th>Group</th><th>GP</th><th>W–L–T</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody id="groups"></tbody></table></div></div>
+   <div class="scroll"><table><thead><tr><th>Group</th><th>GP</th><th>W–L–T</th><th>SV%</th><th>GAA</th><th>SO</th><th>Shots/GP</th></tr></thead><tbody id="groups"></tbody></table></div><p class="meta" id="tough" style="margin-top:8px"></p></div>
   <div class="card"><h3>Bests</h3><div class="bests" id="bests"></div></div>
  </section>
  <section id="v-log" hidden></section>
@@ -210,11 +261,25 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
    </details>
   </div>
  </section>
- <section id="v-trophies" hidden>
-  <h2>Trophies</h2>
-  <div class="trohead" id="trohead"></div>
-  <div class="tro" id="tro"></div>
-  <p class="note">Every trophy can be won again: the red badge shows how many times. Trophies count every group, whatever the filter at the top says. Night save % and clean sheet trophies need 15 or more shots that night.</p>
+ <section id="v-progress" hidden>
+  <h2>Progress</h2>
+  <div class="plinks" id="plinks" aria-label="Jump to a section"></div>
+  <div class="card" id="p-goals"></div>
+  <div class="card" id="p-streaks"></div>
+  <div class="card" id="p-records"></div>
+  <div class="card" id="p-odo"></div>
+  <div class="card" id="p-month"></div>
+  <div class="card" id="p-vs"></div>
+  <div class="card" id="p-work"></div>
+  <div class="card" id="p-groups"></div>
+  <div class="card" id="p-badges"></div>
+  <div class="card" id="p-year"></div>
+  <div id="p-trophies">
+   <h2 class="sec">Trophies</h2>
+   <div class="trohead" id="trohead"></div>
+   <div class="tro" id="tro"></div>
+   <p class="note">Every trophy can be won again: the red badge shows how many times. Trophies count every group, whatever the filter at the top says. Night save % and clean sheet trophies need 15 or more shots that night.</p>
+  </div>
  </section>
  <section id="v-stretch" hidden>
   <h2>Pre-game goalie warm-up</h2>
@@ -231,9 +296,16 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
  </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10v2h4v3.5A4.5 4.5 0 0 1 16.6 12a5.5 5.5 0 0 1-3.6 3.4V18h3a1 1 0 0 1 1 1v3H7v-3a1 1 0 0 1 1-1h3v-2.6A5.5 5.5 0 0 1 7.4 12 4.5 4.5 0 0 1 3 7.5V4h4V2zm0 4H5v1.5A2.5 2.5 0 0 0 7 10V6zm10 0v4a2.5 2.5 0 0 0 2-2.5V6h-2z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rosette" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 1.9 3.2-.2 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.2L12 21.6l-2.6-1.9-3.2.2-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.2z"/><path fill="var(--card)" d="M12 6.6l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.8l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></symbol><symbol id="cup" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10v2h4v3.5A4.5 4.5 0 0 1 16.6 12a5.5 5.5 0 0 1-3.6 3.4V18h3a1 1 0 0 1 1 1v3H7v-3a1 1 0 0 1 1-1h3v-2.6A5.5 5.5 0 0 1 7.4 12 4.5 4.5 0 0 1 3 7.5V4h4V2zm0 4H5v1.5A2.5 2.5 0 0 0 7 10V6zm10 0v4a2.5 2.5 0 0 0 2-2.5V6h-2z"/></symbol></svg>
 <script>
 {
+const CFG = {
+  qualitySv: 0.800,        // quality-start threshold (ice time SV% >= this)
+  minShotsForRecords: 10,  // ignore tiny-sample nights for SV% records/percentiles
+  noBlowoutGA: 5,          // "no blowout" = fewer than this many GA in an ice time
+  seasonStartMonth: 9,     // seasons run Sep 1 – Aug 31 (1 = Jan)
+  workloadBuckets: [25, 40] // shots-per-game buckets: <25, 25–40, >40
+};
 const GROUPS=['Weum','Rob Hockey','Coaches','Tom Hockey','Other'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -265,7 +337,8 @@ function agg(list){let n=0,s=0,g=0,gm=0,m=0,W=0,L=0,T=0,so=0;
    if((+y.g||0)===0&&(multi?!!y.r:(+y.s||0)>0))so++}}
  return{n,s,g,sv:s?(s-g)/s:null,gaa:m?gm*60/m:null,W,L,T,so}}
 function streaks(games){let prev=null,run=0,bestW=0,bestL=0;
- for(const x of games){if(!x.r)continue;if(x.r===prev)run++;else{prev=x.r;run=1}
+ for(const x of games){if(!x.r||x.r==='T')continue;  // ties don't break or extend a streak
+ if(x.r===prev)run++;else{prev=x.r;run=1}
   if(prev==='W')bestW=Math.max(bestW,run);if(prev==='L')bestL=Math.max(bestL,run)}
  return{cur:prev,cn:run,bestW,bestL}}
 const rec=a=>`${a.W}–${a.L}–${a.T}`;
@@ -278,12 +351,14 @@ function renderBoard(){
  const list=sessions.filter(inFilter),games=flat(list),a=agg(list),st=streaks(games);
  $('#b-sv').textContent=fmtSv(a.sv);$('#b-gaa').textContent=fmtGaa(a.gaa);
  $('#b-rec').textContent=a.n?rec(a):'—';$('#b-stk').textContent=st.cur?st.cur+st.cn:'—';
+ const qs=runs(nights(list)).q,bq=$('#b-q');bq.hidden=qs<2;bq.textContent=qs>=2?`Quality-start streak: ${qs}`:'';
  $('#b-sub').textContent=a.n?`${a.n} game${a.n>1?'s':''} over ${list.length} ice time${list.length>1?'s':''} · ${a.s-a.g} saves on ${a.s} shots · ${a.s?(a.s/a.n).toFixed(1):0} shots/game`:(filter==='All'?'No games logged yet. Tap Log after your next skate.':`No ${filter} games logged yet.`);
 }
 function renderGroups(){
  const rows=['All',...GROUPS].map(g=>{const a=agg(sessions.filter(s=>g==='All'||s.group===g));
-  return `<tr data-g="${esc(g)}" class="${g===filter?'on':''}"><td>${g==='All'?'<b>Overall</b>':esc(g)}</td><td>${a.n}</td><td>${a.n?rec(a):'—'}</td><td>${fmtSv(a.sv)}</td><td>${fmtGaa(a.gaa)}</td><td>${a.so}</td></tr>`});
+  return `<tr data-g="${esc(g)}" class="${g===filter?'on':''}"><td>${g==='All'?'<b>Overall</b>':esc(g)}</td><td>${a.n}</td><td>${a.n?rec(a):'—'}</td><td>${fmtSv(a.sv)}</td><td>${fmtGaa(a.gaa)}</td><td>${a.so}</td><td>${a.n&&a.s?(a.s/a.n).toFixed(1):'—'}</td></tr>`});
  $('#groups').innerHTML=rows.join('');
+ $('#tough').textContent=toughLine();$('#tough').hidden=!toughLine();
  const list=sessions.filter(inFilter),games=flat(list),st=streaks(games);
  let best=null;for(const s of list){const a=agg([s]);if(a.s>=10&&(!best||a.sv>best.sv))best={sv:a.sv,d:s.date}}
  const a=agg(list);
@@ -341,7 +416,7 @@ const FAM=[
  {k:'sv',m:'night',n:'Night save %',d:`Won every night you finish at this save % or better, facing ${NIGHT_MIN}+ shots.`,t:[.85,.9,.95],f:v=>v>0?fmtSv(v):'—',p:(v,t)=>v>0?Math.max(0,Math.min(1,(v-.75)/(t-.75))):0},
  {k:'saves',m:'night',n:'Saves in a night',d:'Won every ice time you make this many saves.',t:[25,35,50],f:v=>v+' saves'},
  {k:'nightW',m:'night',n:'Win streak in a night',d:'Won every night you win this many games in a row.',t:[2,3,4],f:v=>v+' in a row'},
- {k:'grpW',m:'streak',n:'Group win streak',d:'Won every time a run of wins with one group reaches this length. A loss or tie starts a new run.',t:[3,5,10],f:v=>v+' in a row'},
+ {k:'grpW',m:'streak',n:'Group win streak',d:'Won every time a run of wins with one group reaches this length. A loss starts a new run. Ties don’t count either way.',t:[3,5,10],f:v=>v+' in a row'},
  {k:'marathon',m:'night',n:'Marathon',d:'Won every ice time at least this long.',t:[75,90,120],f:v=>v+' min'},
  {k:'so',m:'sum',n:'Shutouts',d:'Won again each time your shutout total grows by this many.',t:[1,5,10],f:v=>v+(v===1?' shutout':' shutouts')},
  {k:'careerSv',m:'sum',n:'Career saves',d:'Won again for every this many career saves.',t:[250,1000,2500],f:v=>v.toLocaleString()+' saves'},
@@ -364,7 +439,7 @@ function trophies(){const list=[...sessions].sort(byDate),warm=[...lsGet('crease
   if(sv!=null)prev=sv;
   for(const F of FAM)if(F.m==='night'){const x=night[F.k];v[F.k]=Math.max(v[F.k],x);F.t.forEach((th,i)=>{if(x>=th)add(F.k+':'+i,s.date)})}
   const G=FAM.find(F=>F.k==='grpW');
-  for(const g of gs){if(!g.r)continue;const r=runs[s.group]=g.r==='W'?(runs[s.group]||0)+1:0;
+  for(const g of gs){if(!g.r||g.r==='T')continue;const r=runs[s.group]=g.r==='W'?(runs[s.group]||0)+1:0;
    if(r>v.grpW){v.grpW=r;v.grpG=s.group}G.t.forEach((th,i)=>{if(r===th)add('grpW:'+i,s.date)})}
   const before={...v};
   v.so+=agg([s]).so;v.careerSv+=t.s-t.ga;v.hrs+=t.m/60;v.n++;
@@ -393,10 +468,253 @@ function renderTrophies(){const {v,wins,per}=trophies();let kinds=0,total=0,all=
  $('#trohead').innerHTML=`<div class="num">${all}<small> won</small></div><div><h3>${kinds} of ${total} different trophies · closest next</h3><ul>${near.slice(0,3).map(x=>`<li><b>${esc(x.F.n)}</b> · ${esc(label(x.F,x.i))}${x.again?' again':''} · ${Math.round(x.pct*100)}%</li>`).join('')||'<li>Keep logging to win more.</li>'}</ul></div>`;
  /* new-win alert: compare counts with the last render */
  const now={};for(const k in wins)now[k]=wins[k].n;
+ let msg='';
  if(known){const up=Object.keys(now).filter(k=>now[k]>(known[k]||0)),n=up.reduce((a,k)=>a+now[k]-(known[k]||0),0);
-  if(n===1){const [fk,i]=up[0].split(':'),F=FAM.find(x=>x.k===fk),c=now[up[0]];toast(c>1?`Trophy won again: ${F.n} · ${label(F,+i)} (×${c})`:`Trophy won: ${F.n} · ${label(F,+i)}`,4000)}
-  else if(n>1)toast(`${n} trophies won`,4000)}
- known=now}
+  if(n===1){const [fk,i]=up[0].split(':'),F=FAM.find(x=>x.k===fk),c=now[up[0]];msg=c>1?`Trophy won again: ${F.n} · ${label(F,+i)} (×${c})`:`Trophy won: ${F.n} · ${label(F,+i)}`}
+  else if(n>1)msg=`${n} trophies won`}
+ known=now;return msg}
+
+/* ---------- progress: shared helpers ---------- */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const nightOf=s=>{const t=tot(s),a=agg([s]);return{s,a,id:s.id,date:s.date,group:s.group,sv:a.sv,shots:t.s,ga:t.ga,saves:t.s-t.ga,m:t.m,gp:(s.games||[]).length}};
+const nights=list=>[...list].sort(byDate).map(nightOf);
+const seasonStartYear=d=>{const y=+d.slice(0,4),mo=+d.slice(5,7);return mo>=CFG.seasonStartMonth?y:y-1};
+const seasonLabel=y=>CFG.seasonStartMonth===1?String(y):`${y}-${String((y+1)%100).padStart(2,'0')}`;
+const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('en-CA')};
+const weekKey=d=>{const x=new Date(d+'T12:00');return addDays(d,-((x.getDay()+6)%7))};
+const monthKey=d=>d.slice(0,7);
+const monthName=k=>MON[+k.slice(5,7)-1];
+const monthLong=k=>`${monthName(k)} ${k.slice(0,4)}`;
+const addMonths=(k,n)=>{let y=+k.slice(0,4),mo=+k.slice(5,7)-1+n;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return `${y}-${String(mo+1).padStart(2,'0')}`};
+const pl=(n,w,ws)=>`${n.toLocaleString()} ${n===1?w:(ws||w+'s')}`;
+const pe=t=>`<p class="pe">${t}</p>`;
+const qTxt=fmtSv(CFG.qualitySv);
+
+/* quality-start, weekly and no-blowout runs over ice times in date order */
+function runs(ns){let q=0,qb=0,qs=null,qStart=null,qEnd=null,b=0,bb=0;
+ for(const n of ns){
+  if(n.shots>0){if(n.sv>=CFG.qualitySv){if(!q)qs=n;q++;if(q>=qb){qb=q;qEnd=n;qStart=qs}}else q=0}  // 0-shot ice times are skipped
+  if(n.ga<CFG.noBlowoutGA){b++;bb=Math.max(bb,b)}else b=0}
+ const wk=[...new Set(ns.map(n=>weekKey(n.date)))].sort(),has=new Set(wk);let wb=0,r=0,prev=null;
+ for(const k of wk){r=prev&&addDays(prev,7)===k?r+1:1;wb=Math.max(wb,r);prev=k}
+ const cw=weekKey(today());let k=has.has(cw)?cw:addDays(cw,-7),wc=0;   // an empty current week doesn't break it until it ends
+ while(has.has(k)){wc++;k=addDays(k,-7)}
+ return{q,qb,qStart,qEnd,b,bb,wc,wb}}
+function bounce(ns){const q=ns.filter(n=>n.shots>0);let s=0,g=0,c=0;
+ for(let i=1;i<q.length;i++)if(q[i-1].sv<CFG.qualitySv){s+=q[i].shots;g+=q[i].ga;c++}
+ return{c,sv:s?(s-g)/s:null}}
+
+/* ---------- records ---------- */
+const RECS=[
+ {k:'sv',n:'Best night SV%',f:v=>fmtSv(v),msg:(v,t)=>`${t?'Tied your best night':'New best night'}: ${fmtSv(v)} SV%`,none:`Needs a night with ${CFG.minShotsForRecords}+ shots`},
+ {k:'saves',n:'Most saves in one ice time',f:v=>pl(v,'save'),msg:(v,t)=>`${t?'Tied your career high':'New career high'}: ${pl(v,'save')}`},
+ {k:'shots',n:'Most shots faced',f:v=>pl(v,'shot'),msg:(v,t)=>`${t?'Tied your career high':'New career high'}: ${v} shots faced`},
+ {k:'ga',n:'Fewest GA in a full game',f:v=>v+' GA',lower:true,msg:(v,t)=>`${t?'Tied your best':'New best'}: ${v} GA in a full game`,none:'Needs a one-long-game night with shots'},
+ {k:'qrun',n:'Longest quality-start run',f:v=>pl(v,'ice time'),msg:(v,t)=>`${t?'Tied your best':'New best'}: ${v} quality starts in a row`,none:`Needs a night at ${qTxt} or better`},
+ {k:'month',n:'Most ice times in a month',f:v=>pl(v,'ice time'),msg:(v,t)=>`${t?'Tied your record':'New record'}: ${pl(v,'ice time')} in a month`}];
+function records(list){const ns=nights(list),R={};
+ // nights are in date order, so >= / <= hands ties to the most recent one
+ const pick=(k,n,val,lower)=>{const c=R[k];if(!c||(lower?val<=c.val:val>=c.val))R[k]={val,date:n.date,group:n.group,id:n.id}};
+ for(const n of ns){
+  if(n.shots>=CFG.minShotsForRecords)pick('sv',n,n.sv);
+  if(n.shots>0){pick('saves',n,n.saves);pick('shots',n,n.shots)}
+  if(!isMulti(n.s)&&n.shots>0)pick('ga',n,n.ga,true)}
+ const r=runs(ns);if(r.qb)R.qrun={val:r.qb,date:r.qEnd.date,from:r.qStart.date,group:null,id:r.qEnd.id};
+ const per={};for(const n of ns)(per[monthKey(n.date)]=per[monthKey(n.date)]||[]).push(n);
+ for(const k of Object.keys(per).sort()){const l=per[k];if(!R.month||l.length>=R.month.val)R.month={val:l.length,month:k,date:l[l.length-1].date,group:null,id:l[l.length-1].id}}
+ return R}
+/* the most notable record the saved ice time sets or ties (RECS is in priority order) */
+function recordAlert(before,after,id,date){
+ for(const D of RECS){const b=before[D.k],a=after[D.k];if(!b||!a)continue;
+  const mine=D.k==='month'?monthKey(date)===a.month:a.id===id;if(!mine)continue;
+  const beat=D.lower?a.val<b.val:a.val>b.val,tie=a.val===b.val&&(D.k==='month'?b.month!==a.month:b.id!==id);
+  if(beat||tie)return D.msg(a.val,!beat)}
+ return ''}
+function renderRecords(list){const el=$('#p-records'),R=records(list);
+ if(!Object.keys(R).length){el.innerHTML=`<h3>Records</h3>${pe('Log an ice time with shots faced to set your first records.')}`;return}
+ el.innerHTML=`<h3>Records</h3><p class="pd">Tap a record to see that ice time in History.</p><div class="recs">${RECS.map(D=>{const r=R[D.k];
+  if(!r)return `<div class="rec off"><span>${D.n}</span><b class="num">—</b><small>${D.none||'Not yet'}</small></div>`;
+  const when=D.k==='month'?monthLong(r.month):D.k==='qrun'&&r.from!==r.date?`${shortDate(r.from)} – ${shortDate(r.date)}`:shortDate(r.date);
+  return `<button class="rec" data-pact="rec" data-id="${esc(r.id)}"><span>${D.n}</span><b class="num">${esc(D.f(r.val))}</b><small>${esc(when)}${r.group?' · '+esc(r.group):''}</small></button>`}).join('')}</div>`}
+
+/* ---------- percentile nights ---------- */
+function pctOf(n,pool){const min=CFG.minShotsForRecords;if(!(n.shots>=min))return null;
+ const q=pool.filter(x=>x.shots>=min);if(q.length<10)return null;
+ const X=Math.max(1,Math.ceil((q.filter(x=>x.sv>n.sv).length+1)/q.length*100));return X<=50?X:null}
+
+/* ---------- streaks ---------- */
+function renderStreaks(ns){const el=$('#p-streaks');
+ if(!ns.length){el.innerHTML=`<h3>Streaks</h3>${pe('Log an ice time to start your streaks.')}`;return}
+ const r=runs(ns),bb=bounce(ns);
+ const row=(n,d,c,b)=>`<div class="srow"><div><b>${n}</b><small>${d}</small></div><div class="sc"><span class="num">${c}</span><small>now</small></div><div class="sc"><span class="num">${b}</span><small>best</small></div></div>`;
+ el.innerHTML=`<h3>Streaks</h3>
+  ${row('Quality starts',`Ice times in a row at ${qTxt} or better. Nights with no shots don’t count either way.`,r.q,r.qb)}
+  ${row('Every week',`Weeks in a row (Mon–Sun) with an ice time. This week doesn’t break it until it ends.`,r.wc,r.wb)}
+  ${row('No blowouts',`Ice times in a row with fewer than ${CFG.noBlowoutGA} goals against.`,r.b,r.bb)}
+  ${bb.c>=3?`<p class="note" style="margin-top:10px">Bounce-back SV%: <b class="trend">${fmtSv(bb.sv)}</b> over ${pl(bb.c,'night')} right after a night under ${qTxt}.</p>`:''}`}
+
+/* ---------- career odometer ---------- */
+const LAD={saves:[100,250,500,1000,2000,3000,5000,10000],games:[10,25,50,100,150,200,300,500],min:[600,1500,3000,6000,10000]};
+function renderOdo(ns){const el=$('#p-odo');
+ if(!ns.length){el.innerHTML=`<h3>Career odometer</h3>${pe('Log an ice time to start the odometer.')}`;return}
+ let sv=0,sh=0,m=0,g=0;for(const n of ns){sv+=n.saves;sh+=n.shots;m+=n.m;g+=n.gp}
+ const items=[
+  ['Saves',sv,LAD.saves,v=>v.toLocaleString(),(d,x)=>`${pl(d,'save')} to ${x.toLocaleString()}`],
+  ['Shots faced',sh,LAD.saves,v=>v.toLocaleString(),(d,x)=>`${pl(d,'shot')} to ${x.toLocaleString()}`],
+  ['Minutes in net',Math.round(m),LAD.min,v=>fmtTime(v),(d,x)=>`${fmtTime(d)} to ${x/60}\u00a0h`],
+  ['Games',g,LAD.games,v=>v.toLocaleString(),(d,x)=>`${pl(d,'game')} to ${x}`],
+  ['Ice times',ns.length,LAD.games,v=>v.toLocaleString(),(d,x)=>`${pl(d,'ice time')} to ${x}`]];
+ el.innerHTML=`<h3>Career odometer</h3><div class="odo">${items.map(([n,v,lad,f,to])=>{const nx=lad.find(x=>x>v),pv=[...lad].reverse().find(x=>x<=v)||0,pct=nx?(v-pv)/(nx-pv):1;
+  return `<div><small>${n}</small><div class="num">${esc(f(v))}</div><div class="bar"><i style="width:${(pct*100).toFixed(1)}%"></i></div><small>${esc(nx?to(nx-v,nx):'Past every milestone')}</small></div>`}).join('')}</div>
+  ${m?'':'<p class="note">Minutes count only games where you entered a length.</p>'}`}
+
+/* ---------- monthly report card ---------- */
+let repMonth=null;
+function monthStats(ns,k){const l=ns.filter(n=>monthKey(n.date)===k),a=agg(l.map(n=>n.s));let best=null;
+ for(const n of l)if(n.shots>=CFG.minShotsForRecords&&(!best||n.sv>=best.sv))best=n;return{l,a,best}}
+function renderMonth(ns){const el=$('#p-month'),cur=monthKey(today()),first=ns.length?monthKey(ns[0].date):cur;
+ if(!repMonth||repMonth>cur)repMonth=cur;if(repMonth<first)repMonth=first;
+ const m=monthStats(ns,repMonth),pk=addMonths(repMonth,-1),p=monthStats(ns,pk);
+ const nav=`<div class="mnav"><button data-pact="m-prev"${repMonth<=first?' disabled':''} aria-label="Previous month">‹</button><b>${monthLong(repMonth)}</b><button data-pact="m-next"${repMonth>=cur?' disabled':''} aria-label="Next month">›</button></div>`;
+ if(!m.l.length){el.innerHTML=`<h3>Monthly report card</h3>${nav}${pe(`No ice times in ${monthLong(repMonth)}.`)}`;return}
+ const cells=[['Ice times',m.l.length],['Games',m.a.n],['Record',rec(m.a)],['SV%',fmtSv(m.a.sv)],['GAA',fmtGaa(m.a.gaa)],['Shutouts',m.a.so]];
+ const ch=[];
+ if(!p.l.length)ch.push(`No ice times in ${monthName(pk)} to compare with.`);
+ else{if(m.a.sv!=null&&p.a.sv!=null){const d=m.a.sv-p.a.sv;
+   ch.push(Math.abs(d)<.0005?`${fmtSv(m.a.sv)} SV%, same as ${monthName(pk)}`:`<span class="${d>0?'up':'down'}">${fmtSv(m.a.sv)} SV%, ${d>0?'up':'down'} ${fmtSv(Math.abs(d))} from ${monthName(pk)}</span>`)}
+  if(m.a.gaa!=null&&p.a.gaa!=null){const d=m.a.gaa-p.a.gaa;
+   ch.push(Math.abs(d)<.005?`${fmtGaa(m.a.gaa)} GAA, same as ${monthName(pk)}`:`<span class="${d<0?'up':'down'}">${fmtGaa(m.a.gaa)} GAA, ${d<0?'down':'up'} ${Math.abs(d).toFixed(2)} from ${monthName(pk)}</span>`)}}
+ el.innerHTML=`<h3>Monthly report card</h3>${nav}<div class="bests">${cells.map(([l,v])=>`<div><div class="num">${esc(v)}</div><small>${l}</small></div>`).join('')}</div>
+  <p class="meta" style="margin-top:10px">Best night: ${m.best?`<b class="trend">${fmtSv(m.best.sv)}</b> on ${esc(shortDate(m.best.date))} · ${esc(m.best.group)}`:`none yet with ${CFG.minShotsForRecords}+ shots`}</p>
+  ${ch.map(c=>`<p class="meta">${c}</p>`).join('')}`}
+
+/* ---------- you vs. you ---------- */
+let vsMode='fl';
+function renderVs(ns){const el=$('#p-vs');let A,B,la,lb,miss='';
+ const seg=`<div class="seg" style="margin-bottom:10px"><button data-pact="vs" data-v="fl" aria-pressed="${vsMode==='fl'}">First 10 vs last 10</button><button data-pact="vs" data-v="season" aria-pressed="${vsMode==='season'}">This season vs last</button></div>`;
+ if(vsMode==='fl'){if(ns.length<20)miss=`Log 20 ice times to compare your first 10 with your last 10. You have ${ns.length} so far.`;else{A=ns.slice(0,10);B=ns.slice(-10);la='First 10';lb='Last 10'}}
+ else{const cy=seasonStartYear(today());A=ns.filter(n=>seasonStartYear(n.date)===cy-1);B=ns.filter(n=>seasonStartYear(n.date)===cy);la=seasonLabel(cy-1);lb=seasonLabel(cy);
+  if(!A.length||!B.length)miss=`Needs ice times in both ${la} and ${lb}. ${!A.length?`Nothing is logged for ${la} yet.`:`Nothing is logged for ${lb} yet.`}`}
+ if(miss){el.innerHTML=`<h3>You vs. you</h3>${seg}${pe(miss)}`;return}
+ const col=l=>{const a=agg(l.map(n=>n.s)),dec=a.W+a.L+a.T;return{a,spg:a.n&&a.s?a.s/a.n:null,wp:dec?(a.W+a.T/2)/dec:null}},x=col(A),y=col(B);
+ const cmp=(p,q,hi)=>p==null||q==null||p===q?['','']:(hi?p>q:p<q)?[' class="best"','']:['',' class="best"'];
+ const rows=[['SV%',fmtSv(x.a.sv),fmtSv(y.a.sv),cmp(x.a.sv,y.a.sv,true)],['GAA',fmtGaa(x.a.gaa),fmtGaa(y.a.gaa),cmp(x.a.gaa,y.a.gaa,false)],
+  ['Record',rec(x.a),rec(y.a),cmp(x.wp,y.wp,true)],['Shots/game',x.spg==null?'—':x.spg.toFixed(1),y.spg==null?'—':y.spg.toFixed(1),['','']],['Shutouts',x.a.so,y.a.so,cmp(x.a.so,y.a.so,true)]];
+ el.innerHTML=`<h3>You vs. you</h3>${seg}<table class="vs"><thead><tr><th></th><th>${esc(la)}</th><th>${esc(lb)}</th></tr></thead><tbody>${rows.map(([l,p,q,[cp,cq]])=>`<tr><td>${l}</td><td${cp}>${esc(p)}</td><td${cq}>${esc(q)}</td></tr>`).join('')}</tbody></table>
+  <p class="note">The better side of each line is in green. Shots per game isn’t better or worse, just busier.</p>`}
+
+/* ---------- workload ---------- */
+function renderWork(ns){const el=$('#p-work'),[b0,b1]=CFG.workloadBuckets,B=[[`Light (<${b0})`,[]],[`Normal (${b0}–${b1})`,[]],[`Heavy (>${b1})`,[]]];
+ for(const n of ns){if(!(n.shots>0&&n.gp))continue;const spg=n.shots/n.gp;B[spg<b0?0:spg<=b1?1:2][1].push(n.s)}
+ if(!B.some(b=>b[1].length)){el.innerHTML=`<h3>Workload</h3>${pe('Log shots faced to see how you handle quiet nights vs. busy ones.')}`;return}
+ el.innerHTML=`<h3>Workload</h3><p class="pd">How you handle quiet nights vs. busy ones, by shots per game.</p><div class="scroll"><table><thead><tr><th>Shots/game</th><th>GP</th><th>SV%</th><th>GAA</th><th>W–L–T</th></tr></thead><tbody>${B.map(([l,list])=>{const a=agg(list);
+  return `<tr class="ro"><td>${l}</td><td>${a.n||'—'}</td><td>${fmtSv(a.sv)}</td><td>${fmtGaa(a.gaa)}</td><td>${a.n?rec(a):'—'}</td></tr>`}).join('')}</tbody></table></div>`}
+
+/* ---------- toughest group ---------- */
+const groupRows=()=>GROUPS.map(g=>{const a=agg(sessions.filter(s=>s.group===g));return{g,a,spg:a.n&&a.s?a.s/a.n:null}});
+function toughest(){const r=groupRows().filter(x=>x.spg!=null).sort((x,y)=>y.spg-x.spg);return r.length?r[0]:null}
+const toughLine=()=>{const t=toughest();return t?`Toughest crowd: ${t.g}, ${t.spg.toFixed(1)} shots/game`:''};
+function renderGroupDiff(){const el=$('#p-groups'),r=groupRows().filter(x=>x.spg!=null).sort((x,y)=>y.spg-x.spg);
+ if(!r.length){el.innerHTML=`<h3>Groups by difficulty</h3>${pe('Log shots with your groups to see which one tests you most.')}`;return}
+ el.innerHTML=`<h3>Groups by difficulty</h3><p class="pd">${esc(toughLine())}. Counts every group, whatever the filter says.</p><div class="scroll"><table><thead><tr><th>Group</th><th>Shots/GP</th><th>GP</th><th>SV%</th><th>GAA</th></tr></thead><tbody>${r.map(x=>`<tr class="ro"><td>${esc(x.g)}</td><td>${x.spg.toFixed(1)}</td><td>${x.a.n}</td><td>${fmtSv(x.a.sv)}</td><td>${fmtGaa(x.a.gaa)}</td></tr>`).join('')}</tbody></table></div>`}
+
+/* ---------- badges ---------- */
+const BADGES=[
+ {k:'so',n:'First shutout',how:'Post a game with zero goals against.'},
+ {k:'s40',n:'40-save night',how:'Make 40 saves in one ice time.'},
+ {k:'m10',n:'10 in a month',how:'Log 10 ice times in one calendar month.'},
+ {k:'q5',n:'5 quality in a row',how:`Five ice times in a row at ${qTxt} or better.`},
+ {k:'g100',n:'100 games',how:'Play 100 games.'},
+ {k:'sv1k',n:'1,000 saves',how:'Reach 1,000 career saves.'},
+ {k:'all',n:'Every group, one season',how:`Play with ${MAIN.join(', ')} in the same season.`},
+ {k:'w10',n:'Warm-up streak',how:'Finish the warm-up on the day of 10 ice times in a row.'}];
+let badgeSel=null;
+function badges(ns){const B={},P={},set=(k,d)=>{if(!B[k])B[k]=d},warm=new Set(lsGet('crease.warmups',[]));
+ let saves=0,games=0,q=0,qb=0,w=0,wb=0,bs=0,bm=0,bg=0;const perM={},perS={};
+ for(const n of ns){if(n.a.so>0)set('so',n.date);bs=Math.max(bs,n.saves);if(n.saves>=40)set('s40',n.date);
+  const mk=monthKey(n.date);perM[mk]=(perM[mk]||0)+1;bm=Math.max(bm,perM[mk]);if(perM[mk]>=10)set('m10',n.date);
+  if(n.shots>0){q=n.sv>=CFG.qualitySv?q+1:0;qb=Math.max(qb,q);if(q>=5)set('q5',n.date)}
+  games+=n.gp;if(games>=100)set('g100',n.date);saves+=n.saves;if(saves>=1000)set('sv1k',n.date);
+  const sk=seasonStartYear(n.date);(perS[sk]=perS[sk]||new Set()).add(n.group);const have=MAIN.filter(g=>perS[sk].has(g)).length;bg=Math.max(bg,have);if(have===MAIN.length)set('all',n.date);
+  w=warm.has(n.date)?w+1:0;wb=Math.max(wb,w);if(w>=10)set('w10',n.date)}
+ Object.assign(P,{so:'No shutouts yet',s40:`Best so far: ${pl(bs,'save')}`,m10:`Best month so far: ${bm}`,q5:`Best run so far: ${qb}`,g100:`${games} of 100`,sv1k:`${saves.toLocaleString()} of 1,000`,all:`Best season so far: ${bg} of ${MAIN.length}`,w10:`Best run so far: ${wb}`});
+ return{B,P}}
+function renderBadges(ns){const el=$('#p-badges'),{B,P}=badges(ns),got=BADGES.filter(b=>B[b.k]).length;
+ const sel=BADGES.find(b=>b.k===badgeSel);
+ const cap=sel?(B[sel.k]?`<b>${esc(sel.n)}</b>: earned ${esc(fmtDate(B[sel.k]))}.`:`<b>${esc(sel.n)}</b>: ${esc(sel.how)} ${esc(P[sel.k])}.`):'Tap a badge to see when you earned it.';
+ el.innerHTML=`<div class="ghead"><h3>Badges</h3><span class="muted" style="font-size:14px">${got} of ${BADGES.length}</span></div>
+  <div class="badges">${BADGES.map(b=>{const d=B[b.k];return `<button class="badge${d?' on':''}${badgeSel===b.k?' sel':''}" data-pact="badge" data-k="${b.k}" aria-pressed="${badgeSel===b.k}"><svg aria-hidden="true"><use href="#rosette"/></svg><b>${esc(b.n)}</b><small>${d?'Earned '+esc(shortDate(d)):esc(b.how)}</small></button>`}).join('')}</div>
+  <p class="cap" id="badgecap">${cap}</p>`}
+
+/* ---------- season goals ---------- */
+const GOALS=[{k:'sv',n:'Save %',ph:'.900'},{k:'gaa',n:'GAA',ph:'3.00'},{k:'n',n:'Ice times',ph:'40'},{k:'so',n:'Shutouts',ph:'5'},{k:'gp',n:'Games',ph:'60'}];
+let goalEdit=false;
+const getPrefs=()=>{const p=lsGet('crease.prefs',{});return p&&typeof p==='object'?p:{}};
+function parseSv(s){let v=parseFloat(String(s).replace(',','.'));if(!(v>0))return null;if(v>1&&v<=100)v/=100;else if(v>100&&v<=1000)v/=1000;return v>0&&v<=1?v:null}
+function renderGoals(){const el=$('#p-goals'),sy=seasonStartYear(today()),lab=seasonLabel(sy),G=(getPrefs().goals||{})[lab]||{};
+ if(goalEdit){if($('#goalform'))return;
+  const val=g=>G[g.k]==null?'':g.k==='sv'?fmtSv(G[g.k]):g.k==='gaa'?(+G[g.k]).toFixed(2):G[g.k];
+  el.innerHTML=`<h3>Season goals <small class="hs">${lab}</small></h3><form id="goalform" class="gform">${GOALS.map(g=>`<label>${g.n}<input name="${g.k}" inputmode="decimal" autocomplete="off" value="${esc(val(g))}" placeholder="e.g. ${g.ph}"></label>`).join('')}</form>
+   <p class="pd" style="margin:4px 0 0">Leave a box blank to turn that goal off. Season goals count every group.</p><div class="err" id="goalerr"></div>
+   <div class="act"><button data-pact="goal-cancel">Cancel</button><button class="primary" data-pact="goal-save">Save goals</button></div>`;return}
+ const list=sessions.filter(s=>seasonStartYear(s.date)===sy),a=agg(list);
+ const start=new Date(`${sy}-${String(CFG.seasonStartMonth).padStart(2,'0')}-01T12:00`),frac=Math.min(1,(new Date()-start)/(365.25*864e5));
+ const rows=GOALS.filter(g=>G[g.k]!=null).map(g=>{const t=+G[g.k];let pct=0,line,ok=false;
+  if(g.k==='sv'){const c=a.sv;if(c==null)line=`Target ${fmtSv(t)} · no shots logged this season yet`;else{ok=c>=t;pct=ok?1:Math.max(0,(c-(t-.1))/.1);line=`${fmtSv(c)} now · target ${fmtSv(t)} · ${ok?'on track':fmtSv(t-c)+' to go'}`}}
+  else if(g.k==='gaa'){const c=a.gaa;if(c==null)line=`Target ${fmtGaa(t)} · no game lengths logged this season yet`;else{ok=c<=t;pct=ok?1:Math.max(0,Math.min(1,t/c));line=`${fmtGaa(c)} now · target ${fmtGaa(t)} or lower · ${ok?'on track':(c-t).toFixed(2)+' above target'}`}}
+  else{const c=g.k==='n'?list.length:g.k==='so'?a.so:a.n;ok=c>=t;pct=Math.min(1,c/t);const pace=frac>.05?Math.round(c/frac):null;
+   line=`${c} of ${t}${ok?' · done':pace!=null?` · on pace for ${pace}`:''}`}
+  return `<div class="goal${ok?' ok':''}"><b>${g.n}</b><div class="bar"><i style="width:${(pct*100).toFixed(1)}%"></i></div><small>${esc(line)}</small></div>`});
+ el.innerHTML=`<div class="ghead"><h3>Season goals <small class="hs">${lab}</small></h3><button class="eb" data-pact="goal-edit">Edit goals</button></div>
+  ${rows.length?rows.join(''):pe(`No goals set for ${lab}. Tap Edit goals to set a target for save %, GAA, ice times, shutouts or games.`)}`}
+function saveGoals(){const f=$('#goalform'),err=$('#goalerr'),lab=seasonLabel(seasonStartYear(today())),out={};
+ for(const g of GOALS){const raw=f.elements[g.k].value.trim();if(!raw)continue;let v;
+  if(g.k==='sv'){v=parseSv(raw);if(v==null){err.textContent='Save % should look like .900';return}}
+  else if(g.k==='gaa'){v=parseFloat(raw.replace(',','.'));if(!(v>0&&v<20)){err.textContent='GAA should be a number like 3.00';return}v=Math.round(v*100)/100}
+  else{v=parseInt(raw,10);if(!(v>0&&v<10000)||!/^\d+$/.test(raw)){err.textContent=`${g.n} should be a whole number like ${g.ph}`;return}}
+  out[g.k]=v}
+ const p=getPrefs();p.goals={...(p.goals||{}),[lab]:out};
+ if(!lsSet('crease.prefs',p)){err.textContent='Couldn’t save just now. Try again.';return}
+ goalEdit=false;renderGoals();toast(Object.keys(out).length?'Goals saved':'Goals cleared')}
+
+/* ---------- year in review ---------- */
+let yirYear=null,yirOpen=false;
+function yearsAvail(ns){const now=today(),cy=+now.slice(0,4),dec=+now.slice(5,7)===12;
+ return [...new Set(ns.map(n=>+n.date.slice(0,4)))].filter(y=>y<cy||(y===cy&&dec)).sort((a,b)=>b-a)}
+function renderYear(ns){const el=$('#p-year'),ys=yearsAvail(ns);
+ if(!ys.length){el.innerHTML=`<h3>Year in review</h3>${pe(+today().slice(5,7)===12?`Log an ice time this year to see your ${today().slice(0,4)} in review.`:'Your year in review opens on December 1. Earlier years show up here once they have ice times.')}`;return}
+ if(!ys.includes(yirYear))yirYear=ys[0];
+ const pick=ys.length>1?`<select id="yirpick" aria-label="Year">${ys.map(y=>`<option${y===yirYear?' selected':''}>${y}</option>`).join('')}</select>`:'';
+ let panel='';
+ if(yirOpen){const l=ns.filter(n=>+n.date.slice(0,4)===yirYear),a=agg(l.map(n=>n.s)),m=l.reduce((x,n)=>x+n.m,0),pm={},pg={};
+  for(const n of l){pm[monthKey(n.date)]=(pm[monthKey(n.date)]||0)+1;pg[n.group]=(pg[n.group]||0)+1}
+  const top=o=>Object.entries(o).sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?1:-1))[0];
+  const bm=top(pm),bg=top(pg);let best=null;for(const n of l)if(n.shots>=CFG.minShotsForRecords&&(!best||n.sv>=best.sv))best=n;
+  const cells=[['Ice times',l.length],['Games',a.n],['Saves',(a.s-a.g).toLocaleString()],['Save %',fmtSv(a.sv)],['GAA',fmtGaa(a.gaa)],['Record',rec(a)],['Shutouts',a.so],['Time in net',fmtTime(m)],
+   ['Busiest month',bm?`${monthName(bm[0])} · ${pl(bm[1],'ice time')}`:'—'],['Most-played group',bg?`${bg[0]} · ${pl(bg[1],'ice time')}`:'—'],['Best night',best?`${fmtSv(best.sv)} · ${shortDate(best.date)}`:'—'],['Longest quality run',runs(l).qb]];
+  panel=`<div class="yir"><h3>${yirYear} in review${filter==='All'?'':' · '+esc(filter)}</h3><div class="ycells">${cells.map(([k,v],i)=>`<div class="cell${i<4?' hi':''}"><small>${k}</small><div class="num">${esc(v)}</div></div>`).join('')}</div></div>`}
+ el.innerHTML=`<div class="ghead"><h3>Year in review</h3>${pick}</div><button class="primary" data-pact="yir" aria-expanded="${yirOpen}">${yirOpen?'Hide':'Show'} ${yirYear} in review</button>${panel}`}
+
+/* ---------- progress tab ---------- */
+const PLINKS=[['p-goals','Goals'],['p-streaks','Streaks'],['p-records','Records'],['p-odo','Odometer'],['p-month','Month'],['p-vs','You vs. you'],['p-work','Workload'],['p-groups','Groups'],['p-badges','Badges'],['p-year','Year'],['p-trophies','Trophies']];
+$('#plinks').innerHTML=PLINKS.map(([id,l])=>`<button data-jump="${id}">${l}</button>`).join('');
+function renderProgress(){const list=sessions.filter(inFilter),ns=nights(list);
+ renderGoals();renderStreaks(ns);renderRecords(list);renderOdo(ns);renderMonth(ns);renderVs(ns);renderWork(ns);renderGroupDiff();renderBadges(ns);renderYear(ns)}
+function jumpTo(id){location.hash='#history';setTimeout(()=>{const el=document.getElementById('s-'+id);if(!el)return;
+ el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)},80)}
+$('#v-progress').addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){document.getElementById(j.dataset.jump).scrollIntoView({block:'start'});return}
+ const b=e.target.closest('[data-pact]');if(!b)return;const a=b.dataset.pact;
+ if(a==='rec')jumpTo(b.dataset.id);
+ if(a==='m-prev'){repMonth=addMonths(repMonth,-1);renderProgress()}
+ if(a==='m-next'){repMonth=addMonths(repMonth,1);renderProgress()}
+ if(a==='vs'){vsMode=b.dataset.v;renderProgress()}
+ if(a==='badge'){badgeSel=badgeSel===b.dataset.k?null:b.dataset.k;renderProgress()}
+ if(a==='yir'){yirOpen=!yirOpen;renderProgress()}
+ if(a==='goal-edit'){goalEdit=true;renderGoals();const i=$('#goalform input');if(i)i.focus()}
+ if(a==='goal-cancel'){goalEdit=false;renderGoals()}
+ if(a==='goal-save')saveGoals()});
+$('#v-progress').addEventListener('change',e=>{if(e.target.id==='yirpick'){yirYear=+e.target.value;renderProgress()}});
+$('#v-progress').addEventListener('submit',e=>{e.preventDefault();saveGoals()});
 
 /* ---------- history ---------- */
 function nightTrend(games){const st=streaks(games);
@@ -404,10 +722,12 @@ function nightTrend(games){const st=streaks(games);
  if(st.bestW>=2)return `Won ${st.bestW} straight`;if(st.bestL>=2)return `Lost ${st.bestL} straight`;return ''}
 function renderHistory(){const list=sessions.filter(inFilter).sort(byDate).reverse();
  if(!list.length){$('#hist').innerHTML=`<div class="card empty"><h3>Nothing here yet</h3><p class="muted">Your logged ice times show up here, newest first.</p><button class="primary" data-go="log">Log a game</button></div>`;return}
- $('#hist').innerHTML=list.map(s=>{const gs=s.games||[],a=agg([s]),t=nightTrend(gs),multi=isMulti(s);
-  return `<article class="card sess"><header><div><b>${esc(fmtDate(s.date))}</b><span class="tag">${esc(s.group)}</span></div><div style="text-align:right"><div class="num">${fmtSv(a.sv)}</div><small class="muted">SV%</small></div></header>
+ const pool=nights(list),warm=new Set(lsGet('crease.warmups',[]));
+ $('#hist').innerHTML=list.map(s=>{const gs=s.games||[],a=agg([s]),t=nightTrend(gs),multi=isMulti(s),pc=pctOf(nightOf(s),pool);
+  return `<article class="card sess" id="s-${esc(s.id)}"><header><div><b>${esc(fmtDate(s.date))}</b><span class="tag">${esc(s.group)}</span>${warm.has(s.date)?'<span class="tag warm">Warmed up</span>':''}</div><div style="text-align:right"><div class="num">${fmtSv(a.sv)}</div><small class="muted">SV%</small></div></header>
   <div class="chips">${gs.map((g,i)=>`<span class="chip ${g.r==='W'?'W':g.r==='L'?'L':''}">${multi?'G'+(i+1)+' '+esc(g.r||'–')+' · '+(+g.g||0)+' GA':esc(g.r||'–')+' · '+((+g.s||0)-(+g.g||0))+'/'+(+g.s||0)}</span>`).join('')}</div>
   <p class="meta">${gs.length} game${gs.length>1?'s':''} · ${rec(a)} · ${a.s-a.g} saves on ${a.s} shots · ${a.g} GA · GAA ${fmtGaa(a.gaa)}${multi&&+s.m>0?' over '+(+s.m)+' min':''}${t?` · <span class="trend">${t}</span>`:''}</p>
+  ${pc?`<p class="meta"><b class="trend">Top ${pc}% of your nights</b></p>`:''}
   ${s.notes?`<p class="meta">${esc(s.notes)}</p>`:''}
   <div class="act"><button data-edit="${esc(s.id)}">Edit</button><button class="del${armed===s.id?' arm':''}" data-del="${esc(s.id)}">${armed===s.id?'Tap again to delete':'Delete'}</button></div></article>`}).join('')}
 
@@ -478,9 +798,13 @@ async function save(){const d=draft,err=$('#err'),multi=d.type==='multi';
  const body={date:d.date,group:d.group,type:d.type,notes:d.notes.trim(),created:old?.created||Date.now(),updated:Date.now(),
   games:multi?d.games.map(g=>({g:+g.g||0,r:g.r||''})):d.games.map(g=>({s:+g.s||0,g:+g.g||0,m:+g.m>0?+g.m:'',r:g.r||''}))};
  if(multi){body.s=+d.s||0;body.m=+d.m>0?+d.m:''}
- const id=d.id||uidGen();
+ const id=d.id||uidGen(),before=records(sessions);
  try{put(id,body)}catch(e){err.textContent='Couldn’t save just now. Your entry is still here, try again.';return}
- lsSet('crease.lastGroup',d.group);draft=newDraft();keepDraft();toast(old?'Changes saved':'Ice time saved');location.hash='#stats';renderAll()}
+ lsSet('crease.lastGroup',d.group);draft=newDraft();keepDraft();location.hash='#stats';
+ const best=recordAlert(before,records(sessions),id,body.date),pc=pctOf(nightOf({...body,id}),nights(sessions.filter(inFilter))),tm=renderAll({quiet:true});
+ const base=old?'Changes saved':'Ice time saved';
+ const msg=best?best+(tm?' · '+tm:''):tm?tm:pc?`${base} · Top ${pc}% of your nights`:base;
+ toast(msg,msg===base?2200:4500)}
 
 /* ---------- storage (this device) ---------- */
 function commit(next){if(!lsSet('crease.sessions',next))throw new Error('storage full');sessions=next}
@@ -498,7 +822,7 @@ $('#hist').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]')
 $('#exp').addEventListener('click',async()=>{
  if(!sessions.length){toast('Nothing to export yet');return}
  const name=`crease-log-${today()}.json`;
- const blob=new Blob([JSON.stringify({app:'crease-log',format:1,exported:new Date().toISOString(),sessions,warmups:lsGet('crease.warmups',[])},null,1)],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({app:'crease-log',format:1,exported:new Date().toISOString(),sessions,warmups:lsGet('crease.warmups',[]),prefs:lsGet('crease.prefs',{})},null,1)],{type:'application/json'});
  try{const file=new File([blob],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Crease Log backup'});return}}
  catch(e){if(e.name==='AbortError')return}
@@ -508,7 +832,7 @@ $('#imp').addEventListener('click',()=>$('#impf').click());
 $('#impf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;importText(await f.text())});
 $('#pastego').addEventListener('click',()=>{const t=$('#pastetxt');if(!t.value.trim()){toast('Paste a backup first');return}if(importText(t.value))t.value=''});
 function importText(text){
- let list,warm;try{const j=JSON.parse(text.trim());list=Array.isArray(j)?j:j.sessions;warm=Array.isArray(j.warmups)?j.warmups.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)):null}catch(err){toast('That isn’t a Crease Log backup');return false}
+ let list,warm,ip;try{const j=JSON.parse(text.trim());list=Array.isArray(j)?j:j.sessions;ip=j&&j.prefs&&typeof j.prefs==='object'?j.prefs:null;warm=Array.isArray(j.warmups)?j.warmups.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)):null}catch(err){toast('That isn’t a Crease Log backup');return false}
  if(!Array.isArray(list)){toast('That isn’t a Crease Log backup');return false}
  const ok=list.filter(s=>s&&typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Array.isArray(s.games));
  const next=[...sessions];let added=0,updated=0;
@@ -517,6 +841,7 @@ function importText(text){
   if(i<0){next.push(clean);added++}else if((+clean.updated||0)>(+next[i].updated||0)){next[i]=clean;updated++}}
  try{commit(next)}catch(err){toast('Couldn’t import, storage is full');return false}
  if(warm&&warm.length>lsGet('crease.warmups',[]).length)lsSet('crease.warmups',warm.sort());
+ if(ip&&ip.goals&&typeof ip.goals==='object'){const p=getPrefs();p.goals={...ip.goals,...(p.goals||{})};lsSet('crease.prefs',p)}  // goals already set here win
  renderAll();toast(added||updated?`Imported ${added} new${updated?`, updated ${updated}`:''}`:'Already up to date');return true}
 
 /* ---------- stretch routine ---------- */
@@ -567,11 +892,13 @@ $('#filter').addEventListener('change',e=>{filter=e.target.value;lsSet('crease.f
 $('#groups').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;filter=tr.dataset.g;lsSet('crease.filter',filter);renderAll()});
 $('#metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;metric=b.dataset.m;
  document.querySelectorAll('#metric button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cap').textContent='Tap the chart to see a session.';drawChart()});
-const VIEWS=['stats','log','history','trophies','stretch'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'stats';
+const VIEWS=['stats','log','history','progress','stretch'];
+function route(){const h=location.hash.slice(1),tro=h==='trophies',v=tro?'progress':VIEWS.includes(h)?h:'stats';
+ if(tro)setTimeout(()=>$('#p-trophies').scrollIntoView({block:'start'}),60);
  VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',false));
  document.querySelector(`nav a[data-v=${v}]`).setAttribute('aria-current','page');if(v==='log')renderLog();if(v==='stats')drawChart()}
-function renderAll(){if(!GROUPS.includes(filter))filter='All';renderBoard();renderCareer();renderGroups();renderHistory();renderTrophies();drawChart()}
+function renderAll(o={}){if(!GROUPS.includes(filter))filter='All';renderBoard();renderCareer();renderGroups();renderHistory();const tm=renderTrophies();renderProgress();drawChart();
+ if(tm&&!o.quiet)toast(tm,4000);return tm}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 // pad the sticky tabs under the phone's status bar once they reach the top
 new IntersectionObserver(([e])=>$('#nav').classList.toggle('stuck',!e.isIntersecting)).observe($('.board'));
