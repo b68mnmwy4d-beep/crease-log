@@ -111,10 +111,13 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 @media(max-width:340px){.row2{grid-template-columns:minmax(0,1fr)}}
 .ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .ghead button{min-height:36px;font-size:14px;color:var(--red)}
-.ctr{display:grid;grid-template-columns:1fr 52px 76px 52px;gap:6px;align-items:center;margin-bottom:8px}
+.ctr{display:grid;grid-template-columns:minmax(0,1fr) 48px 92px 48px;gap:6px;align-items:center;margin-bottom:8px}
 .ctr span{font-weight:600}
 .ctr button{font-size:24px;padding:0;background:var(--soft)}
-.ctr input{text-align:center;font-family:"Barlow Condensed";font-size:26px;font-weight:700;padding:4px}
+.ctr input{text-align:center;font-family:"Barlow Condensed";font-size:28px;font-weight:700;padding:4px;min-height:52px;border-width:2px}
+.ctr input:focus{border-color:var(--blue)}
+.ctr input::placeholder{color:var(--muted);opacity:.6}
+@media(max-width:380px){.ctr{grid-template-columns:minmax(0,1fr) 44px 84px 44px}}
 .res{margin-top:10px}.res button{flex:1;font-weight:700}
 .res button[data-v=W][aria-pressed=true]{background:var(--green);border-color:var(--green)}
 .res button[data-v=L][aria-pressed=true]{background:var(--red);border-color:var(--red)}
@@ -409,7 +412,7 @@ function renderHistory(){const list=sessions.filter(inFilter).sort(byDate).rever
   <div class="act"><button data-edit="${esc(s.id)}">Edit</button><button class="del${armed===s.id?' arm':''}" data-del="${esc(s.id)}">${armed===s.id?'Tap again to delete':'Delete'}</button></div></article>`}).join('')}
 
 /* ---------- log form ---------- */
-const ctr=(label,f,i,v,what)=>`<div class="ctr"><span>${label}</span><button data-act="dec" data-f="${f}" data-i="${i}" aria-label="One fewer ${what}">−</button><input inputmode="numeric" data-f="${f}" data-i="${i}" value="${v}" aria-label="${label}"><button data-act="inc" data-f="${f}" data-i="${i}" aria-label="One more ${what}">+</button></div>`;
+const ctr=(label,f,i,v,what)=>`<div class="ctr"><span>${label}</span><button data-act="dec" data-f="${f}" data-i="${i}" aria-label="One fewer ${what}">−</button><input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" maxlength="3" data-f="${f}" data-i="${i}" value="${v||''}" placeholder="0" aria-label="${label}, type a number"><button data-act="inc" data-f="${f}" data-i="${i}" aria-label="One more ${what}">+</button></div>`;
 const asSession=d=>d.type==='multi'?{type:'multi',s:+d.s||0,m:+d.m||0,games:d.games}:{type:'single',games:d.games};
 function gameLine(g){const s=+g.s||0,a=+g.g||0;if(a>s)return '<span style="color:var(--red)">Goals against can’t be more than shots faced.</span>';
  return `${s-a} saves · SV% ${fmtSv(s?(s-a)/s:null)}${+g.m>0?' · GAA '+fmtGaa(a*60/ +g.m):''}`}
@@ -439,9 +442,13 @@ function renderLog(){if(isBlank(draft)&&draft.date!==today()){draft.date=today()
  <button class="ghost" data-act="clear">${d.id?'Cancel edit':'Clear form'}</button>
  <p class="muted" style="font-size:13px">GAA is goals against per 60 minutes of ice time. Shots faced include goals. On short-games nights, save % and GAA use the session totals.</p>`}
 const keepDraft=()=>lsSet('crease.draft',draft);
+/* tapping a number box selects it, so typing replaces it */
+$('#v-log').addEventListener('focusin',e=>{const t=e.target;if(t.matches('.ctr input'))setTimeout(()=>t.select(),0)});
+$('#v-log').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ctr input'))e.target.blur()});
 $('#v-log').addEventListener('input',e=>{const t=e.target;
  if(t.id==='f-date')draft.date=t.value;else if(t.id==='f-group')draft.group=t.value;else if(t.id==='f-notes')draft.notes=t.value;
  else if(t.dataset.f){const i=+t.dataset.i,f=t.dataset.f,v=t.value.replace(/[^\d.]/g,'');
+  if(t.matches('.ctr input')){const dg=t.value.replace(/\D/g,'');if(dg!==t.value)t.value=dg}
   if(f==='S')draft.s=parseInt(v)||0;else if(f==='M')draft.m=v;
   else{draft.games[i][f]=f==='m'?v:(parseInt(v)||0);const gl=$('#gl-'+i);if(gl)gl.innerHTML=gameLine(draft.games[i])}}
  $('#tonight').innerHTML=tonight();keepDraft()});
